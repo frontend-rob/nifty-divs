@@ -1,0 +1,144 @@
+@use './variables';
+@use '../base/typography';
+
+// ==========================================
+// 1. FLEXBOX
+// ==========================================
+// Base
+@mixin flex($direction: row, $justify: flex-start, $align: center, $gap: null) {
+    display: flex;
+    flex-direction: $direction;
+    align-items: $align;
+    justify-content: $justify;
+
+    @if $gap {
+        gap: $gap;
+    }
+}
+
+// Row
+@mixin flex-row-start($gap: null) {
+    @include flex($justify: flex-start, $align: center, $gap: $gap);
+}
+
+@mixin flex-row-between($gap: null) {
+    @include flex($justify: space-between, $align: center, $gap: $gap);
+}
+
+@mixin flex-row-end($gap: null) {
+    @include flex($justify: flex-end, $align: center, $gap: $gap);
+}
+
+@mixin flex-row-center($gap: null) {
+    @include flex($justify: center, $align: center, $gap: $gap);
+}
+
+// Column
+@mixin flex-column($gap: null) {
+    @include flex($direction: column, $align: flex-start, $gap: $gap);
+}
+
+@mixin flex-column-center($gap: null) {
+    @include flex($direction: column, $align: center, $gap: $gap);
+}
+
+@mixin flex-column-between($gap: null) {
+    @include flex($direction: column, $justify: space-between, $align: flex-start, $gap: $gap);
+}
+
+// Flex Items
+@mixin flex-fill {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+// ==========================================
+// 2. BUTTONS
+// ==========================================
+// Base
+@mixin button-base {
+    @include button-icons;
+    @include button-hover;
+    @include button-press;
+    @include button-focus;
+    display: inline-flex;
+    gap: var(--nd-spacing-sm);
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    padding: 0 var(--nd-spacing-3xl);
+    font-family: var(--nd-font-base);
+    font-size: var(--nd-text-base);
+    font-weight: 600;
+    color: var(--nd-text-inverted);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--nd-bg-base-inverted);
+    border: 1px solid transparent;
+    border-radius: var(--nd-rounded-full);
+    transition:
+        background-color var(--nd-transition-fast) var(--nd-ease-out),
+        color var(--nd-transition-fast) var(--nd-ease-out);
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: none;
+    }
+}
+
+// Button has icons
+@mixin button-icons {
+    >svg {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        aspect-ratio: 1 / 1;
+        stroke: currentcolor;
+        transition: stroke var(--nd-transition-fast) var(--nd-ease-out);
+    }
+
+    &:has(> :is(svg):first-child + span) {
+        padding-inline-start: var(--nd-spacing-2xl);
+    }
+
+    &:has(> span + :is(svg):last-child) {
+        padding-inline-end: var(--nd-spacing-2xl);
+    }
+}
+
+// Interaction: Hover
+@mixin button-hover($background: null, $color: null) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+        @if $background {
+            background-color: $background;
+        }
+
+        @if $color {
+            color: $color;
+        }
+    }
+}
+
+// Interaction: Press
+@mixin button-press($scale: 0.98) {
+    &:active:not(:disabled) {
+        transform: scale($scale);
+        transition: transform var(--nd-transition-fast) var(--nd-ease-out);
+    }
+}
+
+// Interaction: Focus
+@mixin button-focus($color: var(--color-primary)) {
+    &:focus-visible {
+        outline: 1px solid $color;
+        outline-offset: 1px;
+    }
+}

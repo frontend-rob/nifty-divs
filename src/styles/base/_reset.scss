@@ -1,0 +1,38 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    transition: all var(--nd-transition-base) var(--nd-ease-out);
+}
+
+html {
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    background-color: var(--nd-bg-base);
+}
+
+body {
+    min-height: 100dvh;
+    font-family: var(--nd-font-base);
+    color: var(--nd-text-primary);
+    background-color: var(--nd-bg-base);
+    text-rendering: optimizelegibility;
+}
+
+::selection {
+    color: var(--text-inverse);
+    background-color: var(--col-primary);
+}
+
+@media (hover: none) and (pointer: coarse) {
+    html {
+        overscroll-behavior: auto;
+    }
+}

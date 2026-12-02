@@ -1,0 +1,30 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.btn {
+    @include button-base;
+}
+
+.btn-neutral {
+    @include button-hover($background: var(--nd-col-neutral-2), $color: var(--nd-text-primary));
+    color: var(--nd-text-primary);
+    background-color: var(--nd-col-neutral-1);
+}
+
+.btn-primary {
+    @include button-hover($background: color-mix(in srgb, var(--nd-col-primary) 90%, var(--nd-col-neutral-2)));
+    color: var(--nd-text-primary);
+    background-color: var(--nd-col-primary);
+}
+
+.btn-ghost {
+    @include button-hover($background: var(--nd-col-neutral-1), $color: var(--nd-text-primary));
+    color: var(--nd-text-secondary);
+    background-color: unset;
+}
+
+.btn-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem;
+}

@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+// 1. Abstracts
+@use "./styles/abstracts/variables";
+@use "./styles/abstracts/mixins";
+
+// 2. Base
+@use "./styles/base/typography";
+@use "./styles/base/reset";
+
+// 3. Components
+@use "./styles/components/buttons";
