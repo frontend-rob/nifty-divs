@@ -1,0 +1,64 @@
+@use '../../../styles/abstracts/mixins';
+@use '../../../styles/abstracts/variables';
+
+app-header {
+    @include mixins.flex-row-center;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    user-select: none;
+    background: linear-gradient(180deg, var(--nd-bg-backdrop), transparent);
+    backdrop-filter: blur(var(--nd-blur-sm));
+}
+
+header {
+    @include mixins.flex-row-between;
+    width: 100%;
+    max-width: 90rem;
+    height: 4.5rem;
+    padding: 0 2rem;
+    margin: 0 auto;
+    background-color: var(--nd-bg-base)
+}
+
+.main-logo {
+    @include mixins.flex-row-center;
+    gap: var(--nd-spacing-xs);
+    user-select: none;
+
+    .logo-text {
+        font-family: var(--nd-font-accent);
+        font-size: var(--nd-text-xl);
+    }
+
+    .logo-pill {
+        padding: var(--nd-spacing-xs) var(--nd-spacing-sm);
+        font-family: var(--nd-font-mono);
+        font-size: var(--nd-text-xs);
+        font-weight: 600;
+        color: var(--nd-text-pill);
+        background-color: var(--nd-col-primary);
+        border-radius: var(--nd-rounded-full);
+        transform: rotate(-12deg);
+    }
+}
+
+nav {
+    user-select: none;
+
+    .nav-items {
+        @include mixins.flex-row-center;
+        gap: var(--nd-spacing-5xl);
+        font-family: var(--nd-font-mono);
+        color: var(--nd-text-secondary);
+        list-style: none;
+    }
+
+    .nav-item {
+        &:hover {
+            color: var(--nd-text-primary);
+        }
+    }
+}

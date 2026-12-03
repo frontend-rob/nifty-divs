@@ -10,9 +10,24 @@
     <link rel="icon" href="/assets/favicons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
     <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
     <link rel="manifest" href="/assets/favicons/manifest.webmanifest">
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f4f5">
     <meta name="color-scheme" content="light dark">
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('theme');
+            const preferredTheme =
+                window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light';
+            const theme = savedTheme ?? preferredTheme;
+            document.documentElement.setAttribute('data-theme', theme);
+            document.querySelector('meta[name="theme-color"]')
+                ?.setAttribute(
+                    'content',
+                    theme === 'dark' ? '#121314' : '#f4f4f5'
+                );
+        })();
+    </script>
 </head>
 
 <body>

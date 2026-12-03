@@ -27,8 +27,8 @@ body {
 }
 
 ::selection {
-    color: var(--text-inverse);
-    background-color: var(--col-primary);
+    color: var(--nd-text-pill);
+    background-color: var(--nd-col-primary);
 }
 
 @media (hover: none) and (pointer: coarse) {

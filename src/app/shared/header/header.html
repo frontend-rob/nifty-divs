@@ -1,0 +1,21 @@
+<header>
+    <a href="#" class="main-logo">
+        <span class="logo-text">nifty.</span>
+        <div class="logo-pill">divs</div>
+    </a>
+    <nav>
+        <ul class="nav-items">
+            <li><a class="nav-item" routerLink="#">Studies</a></li>
+            <li><a class="nav-item" routerLink="#">Components</a></li>
+            <button class="btn btn-ghost btn-circle" (click)="themeToggle.emit()" [attr.aria-label]="theme() === 'dark'
+                ? 'Switch to light mode'
+                : 'Switch to dark mode'" title="Toggle theme">
+                @if (theme() === 'dark') {
+                <svg lucideMoon></svg>
+                } @else {
+                <svg lucideSun></svg>
+                }
+            </button>
+        </ul>
+    </nav>
+</header>

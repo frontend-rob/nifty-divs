@@ -23,8 +23,15 @@
     background-color: unset;
 }
 
+.btn-outline {
+    @include button-hover($background: var(--nd-col-neutral-1), $color: var(--nd-text-primary));
+    color: var(--nd-text-secondary);
+    background-color: unset;
+    border: 1.5px solid var(--nd-col-neutral-1);
+}
+
 .btn-circle {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0.5rem;
 }
