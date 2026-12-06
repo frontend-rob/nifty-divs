@@ -1,26 +1,24 @@
 @use '../../../styles/abstracts/mixins';
 @use '../../../styles/abstracts/variables';
 
-app-header {
-    @include mixins.flex-row-center;
+header {
+    @include mixins.flex-row-between;
     position: sticky;
     top: 0;
-    left: 0;
-    z-index: 100;
+    z-index: 10;
     width: 100%;
-    user-select: none;
-    background: linear-gradient(180deg, var(--nd-bg-backdrop), transparent);
-    backdrop-filter: blur(var(--nd-blur-sm));
+    height: 4.5rem;
+    background-color: var(--nd-bg-backdrop);
+    border-bottom: 1px solid var(--nd-col-neutral-1);
+    backdrop-filter: blur(var(--nd-blur-xs)) saturate(1.25);
 }
 
-header {
+.header-inner {
     @include mixins.flex-row-between;
     width: 100%;
     max-width: 90rem;
-    height: 4.5rem;
     padding: 0 2rem;
     margin: 0 auto;
-    background-color: var(--nd-bg-base)
 }
 
 .main-logo {

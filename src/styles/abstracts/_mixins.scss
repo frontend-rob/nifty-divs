@@ -38,8 +38,8 @@
     @include flex($direction: column, $align: flex-start, $gap: $gap);
 }
 
-@mixin flex-column-center($gap: null) {
-    @include flex($direction: column, $align: center, $gap: $gap);
+@mixin flex-column-center($justify: flex-start, $gap: null) {
+    @include flex($direction: column, $align: center, $justify: $justify, $gap: $gap );
 }
 
 @mixin flex-column-between($gap: null) {
