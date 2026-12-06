@@ -7,7 +7,7 @@
     width: 100%;
     max-width: 90rem;
     height: calc(100dvh - 4.5rem);
-    padding: 0 2rem;
+    padding: 0 var(--nd-spacing-3xl);
     margin: 0 auto;
     user-select: none;
 }
@@ -41,9 +41,16 @@
     }
 
     .tag-line {
-        padding:  var(--nd-spacing-sm) var(--nd-spacing-lg);
+        padding: var(--nd-spacing-sm) var(--nd-spacing-lg);
         font-size: clamp(var(--nd-text-xs), calc(0.529rem + 0.735vw), var(--nd-text-base));
         background-color: var(--nd-col-neutral-1);
         border-radius: var(--nd-rounded-full);
+    }
+}
+
+@media (1px <=width <=48rem) {
+    .hero-content {
+        height: calc(100dvh - 4rem);
+        padding: 0 var(--nd-spacing-lg);
     }
 }

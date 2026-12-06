@@ -30,8 +30,8 @@
     border: 1.5px solid var(--nd-col-neutral-1);
 }
 
-.btn-circle {
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0.5rem;
+.btn-square {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: var(--nd-spacing-sm);
 }

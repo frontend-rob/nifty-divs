@@ -5,19 +5,22 @@
             <div class="logo-pill">divs</div>
         </a>
         <nav>
-            <ul class="nav-items">
-                <li><a class="nav-item" routerLink="#">Studies</a></li>
-                <li><a class="nav-item" routerLink="#">Components</a></li>
-                <button class="btn btn-ghost btn-circle" (click)="themeToggle.emit()" [attr.aria-label]="theme() === 'dark'
-                ? 'Switch to light mode'
-                : 'Switch to dark mode'" title="Toggle theme">
-                    @if (theme() === 'dark') {
-                    <svg lucideMoon></svg>
-                    } @else {
-                    <svg lucideSun></svg>
-                    }
-                </button>
-            </ul>
+            <a class="nav-item" routerLink="#">Studies</a>
+            <a class="nav-item" routerLink="#">Components</a>
+
+            <button class="btn btn-ghost btn-square btn-outline" aria-label="Toggle theme" title="Toggle theme"
+                (click)="themeToggle.emit()" [attr.aria-label]="theme() === 'dark'
+                    ? 'Switch to light mode'
+                    : 'Switch to dark mode'">
+                @if (theme() === 'dark') {
+                <svg lucideMoon></svg>
+                } @else {
+                <svg lucideSun></svg>
+                }
+            </button>
+            <button class="menu-toggle btn btn-ghost btn-square btn-outline" aria-label="Toggle menu" title="Toggle menu">
+                <svg lucideTextAlignJustifyEnd></svg>
+            </button>
         </nav>
     </div>
 </header>

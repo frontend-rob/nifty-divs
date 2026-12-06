@@ -1,14 +1,15 @@
 
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideSun, LucideMoon } from '@lucide/angular';
+import { LucideSun, LucideMoon, LucideTextAlignJustifyEnd } from '@lucide/angular';
 
 @Component({
     selector: 'app-header',
     imports: [
         RouterLink,
         LucideSun,
-        LucideMoon
+        LucideMoon,
+        LucideTextAlignJustifyEnd
     ],
     templateUrl: './header.html',
     styleUrl: './header.scss',

@@ -17,7 +17,7 @@ header {
     @include mixins.flex-row-between;
     width: 100%;
     max-width: 90rem;
-    padding: 0 2rem;
+    padding: 0 var(--nd-spacing-3xl);
     margin: 0 auto;
 }
 
@@ -44,19 +44,53 @@ header {
 }
 
 nav {
+    @include mixins.flex-row-center;
+    gap: var(--nd-spacing-5xl);
+    font-family: var(--nd-font-mono);
+    color: var(--nd-text-secondary);
     user-select: none;
-
-    .nav-items {
-        @include mixins.flex-row-center;
-        gap: var(--nd-spacing-5xl);
-        font-family: var(--nd-font-mono);
-        color: var(--nd-text-secondary);
-        list-style: none;
-    }
 
     .nav-item {
         &:hover {
             color: var(--nd-text-primary);
+        }
+    }
+}
+
+.menu-toggle {
+    display: none;
+}
+
+@media (1px <=width <=48rem) {
+    header {
+        height: 4rem;
+    }
+
+    .header-inner {
+        padding: 0 var(--nd-spacing-lg);
+    }
+
+    nav {
+        gap: var(--nd-spacing-lg);
+    }
+
+    .nav-item {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+}
+
+@media (1px <=width <=30rem) {
+    .main-logo {
+        .logo-text {
+            font-size: var(--nd-text-lg);
+        }
+        
+        .logo-pill {
+            font-size: var(--nd-text-xxs);
         }
     }
 }

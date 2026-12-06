@@ -65,7 +65,7 @@
     gap: var(--nd-spacing-sm);
     align-items: center;
     justify-content: center;
-    height: 2.75rem;
+    height: 2.5rem;
     padding: 0 var(--nd-spacing-3xl);
     font-family: var(--nd-font-base);
     font-size: var(--nd-text-sm);
@@ -77,7 +77,8 @@
     user-select: none;
     background-color: var(--nd-bg-base-inverted);
     border: 1px solid transparent;
-    border-radius: var(--nd-rounded-full);
+    border-radius: var(--nd-rounded-md);
+    border-shape: squircle;
     transition:
         background-color var(--nd-transition-fast) var(--nd-ease-out),
         color var(--nd-transition-fast) var(--nd-ease-out);
