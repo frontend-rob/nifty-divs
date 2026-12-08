@@ -1,4 +1,3 @@
-
 import {
     afterNextRender,
     Component,
@@ -68,7 +67,6 @@ export class DotGrid implements OnDestroy {
     readonly className = input('');
     private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
     private engine: DotGridEngine | null = null;
-
 
     /**
      * Sets up the rendering lifecycle and reacts to input changes.

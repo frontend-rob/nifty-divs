@@ -1,0 +1,49 @@
+@use '../../../../../styles/abstracts/mixins';
+@use '../../../../../styles/abstracts/variables';
+
+:host {
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    z-index: 100;
+    display: block;
+}
+
+.main-menu {
+    @include mixins.flex-column($gap: var(--nd-spacing-xs));
+    min-width: 12rem;
+    padding: var(--nd-spacing-sm);
+    background-color: var(--nd-surface-1);
+    border: 1px solid var(--nd-col-neutral-1);
+    border-radius: var(--nd-rounded-md);
+}
+
+.menu-link {
+    @include mixins.flex-row-between;
+    width: 100%;
+    padding: var(--nd-spacing-md);
+    color: var(--nd-text-primary);
+    text-decoration: none;
+    border-radius: var(--nd-rounded-sm);
+}
+
+.link-content {
+    @include mixins.flex-row-center($gap: var(--nd-spacing-sm));
+}
+
+.link-number {
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-xs);
+    color: var(--nd-text-muted);
+}
+
+.link-title {
+    font-size: var(--nd-text-sm);
+    font-weight: 400;
+}
+
+.menu-link svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--nd-text-muted);
+}

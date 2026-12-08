@@ -1,0 +1,18 @@
+@if (open()) {
+<nav class="main-menu" aria-label="Main navigation">
+    <a class="menu-link" routerLink="/components" (click)="close.emit()">
+        <span class="link-content">
+            <span class="link-number">01</span>
+            <span class="link-title">Components</span>
+        </span>
+        <svg lucideArrowUpRight></svg>
+    </a>
+    <a class="menu-link" routerLink="/studies" (click)="close.emit()">
+        <span class="link-content">
+            <span class="link-number">02</span>
+            <span class="link-title">Studies</span>
+        </span>
+        <svg lucideArrowUpRight></svg>
+    </a>
+</nav>
+}

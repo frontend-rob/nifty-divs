@@ -79,9 +79,6 @@
     border: 1px solid transparent;
     border-radius: var(--nd-rounded-md);
     border-shape: squircle;
-    transition:
-        background-color var(--nd-transition-fast) var(--nd-ease-out),
-        color var(--nd-transition-fast) var(--nd-ease-out);
 
     &:disabled,
     &[aria-disabled='true'] {

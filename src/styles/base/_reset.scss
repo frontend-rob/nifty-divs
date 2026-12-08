@@ -8,14 +8,12 @@
     box-sizing: border-box;
     padding: 0;
     margin: 0;
-    transition: all var(--nd-transition-base) var(--nd-ease-out);
 }
 
 html {
     overflow-y: scroll;
     scroll-behavior: smooth;
     overscroll-behavior: none;
-    background-color: var(--nd-bg-base);
 }
 
 body {
