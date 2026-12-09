@@ -2,13 +2,6 @@
     <app-header
         [theme]="theme()"
         (themeToggle)="toggleTheme()"
-        [menuOpen]="mainMenuOpen()"
-        (menuToggle)="toggleMainMenu()"
-    />
-    <app-main-menu
-        [open]="mainMenuOpen()"
-        (close)="closeMainMenu()"
     />
 </div>
-
 <router-outlet />

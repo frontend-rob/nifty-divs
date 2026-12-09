@@ -1,7 +1,7 @@
+
 import { Component, signal, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/header/header';
-import { MainMenu } from './shared/navigation/main-menu/main-menu/main-menu';
 
 type Theme = 'light' | 'dark';
 
@@ -9,24 +9,12 @@ type Theme = 'light' | 'dark';
     selector: 'app-root',
     imports: [
         RouterOutlet,
-        Header,
-        MainMenu
+        Header
     ],
     templateUrl: './app.html',
     styleUrl: './app.scss',
 })
 export class App implements OnInit {
-    mainMenuOpen = signal(false);
-
-    /** Toggles the main menu. */
-    toggleMainMenu(): void {
-        this.mainMenuOpen.update(open => !open);
-    }
-
-    /** Closes the main menu. */
-    closeMainMenu(): void {
-        this.mainMenuOpen.set(false);
-    }
 
     /** Central state for the currently active theme. */
     theme = signal<Theme>('light');
@@ -63,9 +51,11 @@ export class App implements OnInit {
         const metaThemeColor = document.querySelector(
             'meta[name="theme-color"]'
         );
+
         const color = theme === 'dark'
             ? '#121314'
             : '#f4f4f5';
+
         metaThemeColor?.setAttribute('content', color);
     }
 
@@ -76,6 +66,7 @@ export class App implements OnInit {
         const newTheme = this.theme() === 'light'
             ? 'dark'
             : 'light';
+
         this.setTheme(newTheme);
     }
 }

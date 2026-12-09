@@ -13,7 +13,7 @@ import { LucideArrowUpRight } from '@lucide/angular';
 })
 export class MainMenu {
 
-    // Inputs and outputs for controlling the main menu visibility
+    /**  Inputs and outputs for controlling the main menu visibility */
     readonly open = input(false);
 
     /** Event emitted when the main menu should be closed. */

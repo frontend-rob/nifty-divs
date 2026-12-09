@@ -1,9 +1,9 @@
-@use '../../../../../styles/abstracts/mixins';
-@use '../../../../../styles/abstracts/variables';
+@use '../../../../styles/abstracts/mixins';
+@use '../../../../styles/abstracts/variables';
 
 :host {
     position: absolute;
-    top: 100%;
+    top: 4rem;
     right: 1rem;
     z-index: 100;
     display: block;

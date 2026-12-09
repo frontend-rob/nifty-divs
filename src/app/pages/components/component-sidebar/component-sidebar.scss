@@ -1,0 +1,101 @@
+@use '../../../../styles/abstracts/mixins';
+@use '../../../../styles/abstracts/variables';
+
+:host {
+    position: sticky;
+    top: 4.5rem;
+    display: block;
+    flex: 0 0 16rem;
+    align-self: flex-start;
+    width: 16rem;
+    height: calc(100dvh - 4.5rem);
+    min-height: 0;
+    user-select: none;
+}
+
+.component-sidebar {
+    width: 100%;
+    height: 100%;
+    padding: var(--nd-spacing-3xl) var(--nd-spacing-lg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--nd-col-neutral-2) transparent;
+    scrollbar-width: thin;
+    border-right: 1px solid var(--nd-col-neutral-1);
+}
+
+.sidebar-sections {
+    @include mixins.flex-column($gap: var(--nd-spacing-2xl));
+    width: 100%;
+}
+
+.sidebar-section {
+    @include mixins.flex-column($gap: var(--nd-spacing-sm));
+    width: 100%;
+}
+
+.sidebar-heading {
+    padding: 0 var(--nd-spacing-md);
+    margin: 0;
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--nd-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.sidebar-links {
+    @include mixins.flex-column($gap: var(--nd-spacing-sm));
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li {
+        width: 100%;
+    }
+}
+
+.sidebar-link {
+    @include mixins.flex-row-start($gap: var(--nd-spacing-sm));
+    width: 100%;
+    min-height: 1.5rem;
+    padding: 0 var(--nd-spacing-md);
+    font-size: var(--nd-text-sm);
+    font-weight: 400;
+    color: var(--nd-text-secondary);
+    text-decoration: none;
+    transition: transform var(--nd-transition-base) var(--nd-ease-out);
+
+    &:hover {
+        color: var(--nd-text-primary);
+        transform: translateX(2px);
+    }
+
+    &.active {
+        font-weight: 500;
+        color: var(--nd-text-primary);
+    }
+}
+
+@media (width >=64rem) {
+    :host {
+        display: block;
+    }
+}
+
+@media (width < 64rem) {
+    :host {
+        display: none;
+
+        &:has(.component-sidebar.open) {
+            display: block;
+        }
+    }
+
+    .component-sidebar {
+        display: block;
+    }
+}

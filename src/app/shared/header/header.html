@@ -5,8 +5,8 @@
             <div class="logo-pill">divs</div>
         </a>
         <nav>
-            <a class="nav-item" routerLink="#">Studies</a>
-            <a class="nav-item" routerLink="#">Components</a>
+            <a class="nav-item" routerLink="/get-started">Components</a>
+            <a class="nav-item" routerLink="/studies">Studies</a>
             <button class="btn btn-outline btn-square" aria-label="Toggle theme" title="Toggle theme"
                 (click)="themeToggle.emit()" [attr.aria-label]="theme() === 'dark'
                     ? 'Switch to light mode'
@@ -18,9 +18,10 @@
                 }
             </button>
             <button class="menu-toggle btn btn-square btn-outline" aria-controls="main-menu" title="Toggle menu"
-                [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'" [attr.aria-expanded]="menuOpen()"
-                (click)="menuToggle.emit()">
-                @if (menuOpen()) {
+                [attr.aria-label]="navigation.menuOpen()
+                    ? 'Close menu'
+                    : 'Open menu'" [attr.aria-expanded]="navigation.menuOpen()" (click)="navigation.toggle()">
+                @if (navigation.menuOpen()) {
                 <svg lucideX></svg>
                 } @else {
                 <svg lucideTextAlignJustifyEnd></svg>

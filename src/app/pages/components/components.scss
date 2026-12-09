@@ -1,0 +1,13 @@
+.components-section {
+    display: flex;
+    width: 100%;
+    max-width: 90rem;
+    min-height: calc(100dvh - 4.5rem);
+    margin: 0 auto;
+}
+
+.components-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--nd-spacing-3xl);
+}
