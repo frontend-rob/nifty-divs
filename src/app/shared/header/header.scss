@@ -61,7 +61,7 @@ nav {
     display: none;
 }
 
-@media (1px <=width <=48rem) {
+@media (width <=48rem) {
     header {
         height: 4rem;
     }
@@ -83,7 +83,7 @@ nav {
     }
 }
 
-@media (1px <=width <=30rem) {
+@media (width <=30rem) {
     .main-logo {
         .logo-text {
             font-size: var(--nd-text-lg);

@@ -6,7 +6,7 @@
     position: relative;
     width: 100%;
     max-width: 90rem;
-    height: calc(100dvh - 4.5rem);
+    height: calc(100dvh - 4.5rem - 4.5rem);
     padding: 0 var(--nd-spacing-3xl);
     margin: 0 auto;
     user-select: none;
@@ -48,9 +48,9 @@
     }
 }
 
-@media (1px <=width <=48rem) {
+@media (width <=48rem) {
     .hero-content {
-        height: calc(100dvh - 4rem);
+        height: calc(100dvh - 4rem - 4rem);
         padding: 0 var(--nd-spacing-lg);
     }
 }

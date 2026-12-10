@@ -1,0 +1,84 @@
+@use '../../../../../styles/abstracts/mixins';
+@use '../../../../../styles/abstracts/variables';
+
+.marquee-section {
+    @include mixins.flex-row-start;
+    position: relative;
+    width: 100%;
+    max-width: 90rem;
+    height: 4.5rem;
+    margin: 0 auto;
+    overflow: hidden;
+    user-select: none;
+    background-color: var(--nd-bg-backdrop);
+    border-top: 1px solid var(--nd-col-neutral-1);
+    border-bottom: 1px solid var(--nd-col-neutral-1);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%);
+
+    .marquee-wrapper {
+        @include mixins.flex-row-start;
+        flex-shrink: 0;
+        width: max-content;
+        animation: marquee 20s linear infinite;
+        will-change: transform;
+    }
+
+    .marquee-track {
+        @include mixins.flex-row-center;
+        flex-shrink: 0;
+        gap: var(--nd-spacing-3xl);
+        padding: 0 var(--nd-spacing-lg);
+    }
+
+    .marquee-item {
+        @include mixins.flex-row-center;
+        flex-shrink: 0;
+        gap: var(--nd-spacing-sm);
+        width: max-content;
+        padding: var(--nd-spacing-sm) var(--nd-spacing-lg);
+        font-family: var(--nd-font-mono);
+        font-size: clamp(1.00rem, calc(0.792rem + 0.694vw), 1.125rem);
+        font-weight: 600;
+        color: var(--nd-text-muted);
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        svg {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            aspect-ratio: 1;
+        }
+    }
+}
+
+@media (width <=48rem) {
+    .marquee-section {
+        height: 4rem;
+
+        .marquee-track {
+            gap: var(--nd-spacing-lg);
+            padding: 0 var(--nd-spacing-sm);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-wrapper {
+        animation: none;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
