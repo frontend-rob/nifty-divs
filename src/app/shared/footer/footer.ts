@@ -11,4 +11,9 @@ import { LucideArrowRight } from '@lucide/angular';
     styleUrl: './footer.scss',
     templateUrl: './footer.html',
 })
-export class Footer {}
+export class Footer {
+
+    // Current year for the footer copyright notice
+    currentYear = new Date().getFullYear();
+
+ }
