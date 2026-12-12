@@ -10,7 +10,7 @@ header {
     height: 4.5rem;
     background-color: var(--nd-bg-backdrop);
     border-bottom: 1px solid var(--nd-col-neutral-1);
-    backdrop-filter: blur(var(--nd-blur-xs)) saturate(1.25);
+    backdrop-filter: blur(var(--nd-blur-md)) saturate(1.25);
 }
 
 .header-inner {

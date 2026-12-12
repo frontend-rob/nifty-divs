@@ -43,6 +43,10 @@ a {
     text-decoration: none;
 }
 
+a.btn {
+    color: var(--nd-text-inverted);
+}
+
 code {
     font-family: var(--nd-font-mono);
 }

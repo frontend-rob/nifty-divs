@@ -5,6 +5,13 @@
 // 2. Base
 @use "./styles/base/typography";
 @use "./styles/base/reset";
+@use "./styles/base/scrollbar";
 
 // 3. Components
 @use "./styles/components/buttons";
+
+
+app-home {
+    @include mixins.flex-column($gap: var(--nd-spacing-5xl));
+    align-items: unset;
+}
