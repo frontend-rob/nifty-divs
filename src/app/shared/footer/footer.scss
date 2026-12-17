@@ -28,16 +28,25 @@ footer {
     background-color: var(--nd-surface-1);
     border: 1px solid var(--nd-col-neutral-1);
     border-radius: var(--nd-rounded-xl);
+
+    a.btn:hover {
+        svg {
+            transform: translateX(var(--nd-spacing-xs));
+            transition: transform var(--nd-transition-base) var(--nd-ease-out);
+        }
+    }
 }
 
 .cta-content {
-    @include mixins.flex-column-center($gap: var(--nd-spacing-sm));
+    @include mixins.flex-column-center($gap: var(--nd-spacing-xl));
 }
 
 .cta-title {
-    font-size: var(--nd-text-3xl);
+    font-size: clamp(2.00rem, calc(-0.500rem + 6.250vw), 2.50rem);
+    line-height: 1.125;
     text-align: center;
     letter-spacing: -0.025em;
+    text-wrap: balance;
 }
 
 .cta-description {
@@ -111,16 +120,30 @@ footer {
 
             &:hover {
                 color: var(--nd-text-primary);
+                transition: color var(--nd-transition-slow) var(--nd-ease-out);
 
                 svg {
                     fill: var(--nd-text-primary);
+                    transition: fill var(--nd-transition-slow) var(--nd-ease-out);
                 }
             }
         }
     }
 }
 
+@media (width <=48rem) {
+    footer {
+        padding: 0 var(--nd-spacing-lg) var(--nd-spacing-2xl);
+    }
+}
+
 @media (width <=40rem) {
+    .cta-title {
+        width: 12ch;
+        text-wrap: balance;
+    }
+
+    
     .footer-brand {
         align-items: center;
         text-align: center;
@@ -131,6 +154,16 @@ footer {
 
         .social-links {
             flex-direction: column;
+        }
+    }
+}
+
+@media (width <=30rem) {
+    .cta-card {
+        padding: var(--nd-spacing-5xl) var(--nd-spacing-lg) var(--nd-spacing-xl);
+
+        a.btn {
+            width: 100%;
         }
     }
 }

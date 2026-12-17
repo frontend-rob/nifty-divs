@@ -11,6 +11,11 @@
 @use "./styles/components/buttons";
 
 
+html:has(app-main-menu .main-menu) {
+    height: 100%;
+    overflow: hidden;
+}
+
 app-home {
     @include mixins.flex-column($gap: var(--nd-spacing-5xl));
     align-items: unset;

@@ -2,7 +2,7 @@
 @use '../../../../styles/abstracts/variables';
 
 :host {
-    position: absolute;
+    position: fixed;
     top: 4rem;
     right: 1rem;
     z-index: 100;
