@@ -4,7 +4,7 @@
 footer {
     width: 100%;
     max-width: 90rem;
-    padding: 0 var(--nd-spacing-3xl);
+    padding: 0 var(--nd-spacing-3xl) var(--nd-spacing-3xl);
     margin: 0 auto;
 }
 
@@ -52,7 +52,7 @@ footer {
 
 .font-accent {
     font-family: var(--nd-font-accent);
-    text-decoration: underline var(--nd-col-primary);
+    text-decoration: underline var(--nd-col-brand);
     text-underline-offset: 0.125em;
 }
 
@@ -85,8 +85,8 @@ footer {
         font-family: var(--nd-font-mono);
         font-size: var(--nd-text-xs);
         font-weight: 600;
-        color: var(--nd-text-pill);
-        background-color: var(--nd-col-primary);
+        color: var(--nd-col-on-brand);
+        background-color: var(--nd-col-brand);
         border-radius: var(--nd-rounded-full);
         transform: rotate(-12deg);
     }

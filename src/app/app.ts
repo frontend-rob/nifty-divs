@@ -53,8 +53,8 @@ export class App implements OnInit {
         );
 
         const color = theme === 'dark'
-            ? '#121314'
-            : '#f4f4f5';
+            ? '#09090b'
+            : '#fafafa';
 
         metaThemeColor?.setAttribute('content', color);
     }

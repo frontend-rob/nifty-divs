@@ -36,8 +36,8 @@ header {
         font-family: var(--nd-font-mono);
         font-size: var(--nd-text-xs);
         font-weight: 600;
-        color: var(--nd-text-pill);
-        background-color: var(--nd-col-primary);
+        color: var(--nd-col-on-brand);
+        background-color: var(--nd-col-brand);
         border-radius: var(--nd-rounded-full);
         transform: rotate(-12deg);
     }

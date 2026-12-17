@@ -70,12 +70,12 @@
     font-family: var(--nd-font-base);
     font-size: var(--nd-text-sm);
     font-weight: 450;
-    color: var(--nd-text-inverted);
+    color: var(--nd-col-on-primary);
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-    background-color: var(--nd-bg-base-inverted);
+    background-color: var(--nd-col-primary);
     border: 1px solid transparent;
     border-radius: var(--nd-rounded-md);
     border-shape: squircle;
@@ -134,7 +134,7 @@
 }
 
 // Interaction: Focus
-@mixin button-focus($color: var(--color-primary)) {
+@mixin button-focus($color: var(--nd-col-primary)) {
     &:focus-visible {
         outline: 1px solid $color;
         outline-offset: 1px;

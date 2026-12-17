@@ -11,10 +11,10 @@
     background-color: var(--nd-col-neutral-1);
 }
 
-.btn-primary {
-    @include button-hover($background: color-mix(in srgb, var(--nd-col-primary) 90%, var(--nd-col-neutral-2)));
-    color: var(--nd-text-primary);
-    background-color: var(--nd-col-primary);
+.btn-brand {
+    @include button-hover($background: color-mix(in srgb, var(--nd-col-brand) 90%, var(--nd-col-neutral-2)));
+    color: var(--nd-col-on-brand);
+    background-color: var(--nd-col-brand);
 }
 
 .btn-ghost {
@@ -27,7 +27,7 @@
     @include button-hover($background: var(--nd-col-neutral-1), $color: var(--nd-text-primary));
     color: var(--nd-text-secondary);
     background-color: unset;
-    border: 1.5px solid var(--nd-col-neutral-1);
+    border: 1px solid var(--nd-col-neutral-1);
 }
 
 .btn-square {

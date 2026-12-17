@@ -70,9 +70,9 @@
 
 [data-theme="light"] {
     // Background
-    --nd-bg-base: #f4f4f5;
-    --nd-bg-backdrop: #f4f4f5cc;
-    --nd-bg-base-inverted: #18181b;
+    --nd-bg-base: #fafafa;
+    --nd-bg-backdrop: #fafafacc;
+    --nd-bg-base-inverted: #09090b;
     
     // Surfaces
     --nd-surface-1: #fff;
@@ -86,42 +86,51 @@
     --nd-col-neutral-4: #71717a;
     
     // Brand colors
-    --nd-col-primary: #fde047;
+    --nd-col-brand: #fde047;
+    --nd-col-primary: #09090b;
     --nd-col-success: #1bb688;
     --nd-col-error: #ee2e55;
+    --nd-col-on-brand: #09090b;
+    --nd-col-on-primary: #fafafa;
+    --nd-col-on-success: #fafafa;
+    --nd-col-on-error: #fafafa;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
     --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 5%, transparent);
     --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 5%, transparent);
     
     // Text
     --nd-text-primary: #09090b;
-    --nd-text-secondary: #3f3f46;
-    --nd-text-muted: #a1a1aa;
-    --nd-text-inverted: #f4f4f5;
-    --nd-text-pill:#09090b;
+    --nd-text-secondary: #52525b;
+    --nd-text-muted: #71717a;
+    --nd-text-inverted: #fafafa;
 }
 
 [data-theme="dark"] {
     // Background
-    --nd-bg-base: #121314;
-    --nd-bg-backdrop: #121314dd;
+    --nd-bg-base: #09090b;
+    --nd-bg-backdrop: #09090bdd;
     --nd-bg-base-inverted: #f4f4f5;
     
     // Surfaces
-    --nd-surface-1: #18191b;
-    --nd-surface-2: #1c1d1e;
-    --nd-surface-3: #2a2b2c;
+    --nd-surface-1: #18181b;
+    --nd-surface-2: #27272a;
+    --nd-surface-3: #3f3f46;
         
     // Neutrals
-    --nd-col-neutral-1: #272829;
-    --nd-col-neutral-2: #3d3e3f;
-    --nd-col-neutral-3: #525354;
-    --nd-col-neutral-4: #717273;
+    --nd-col-neutral-1: #18181b;
+    --nd-col-neutral-2: #27272a;
+    --nd-col-neutral-3: #3f3f46;
+    --nd-col-neutral-4: #52525b;
         
     // Brand colors
-    --nd-col-primary: #ffe53b;
+    --nd-col-brand:#ffe53b;
+    --nd-col-primary: #f4f4f5;
     --nd-col-success: #33a377;
     --nd-col-error: #d44166;
+    --nd-col-on-brand: #09090b;
+    --nd-col-on-primary: #09090b;
+    --nd-col-on-success: #09090b;
+    --nd-col-on-error: #09090b;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
     --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 5%, transparent);
     --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 5%, transparent);
@@ -130,6 +139,5 @@
     --nd-text-primary: #f4f4f5;
     --nd-text-secondary: #a1a1aa;
     --nd-text-muted: #52525b;
-    --nd-text-inverted: #121314;
-    --nd-text-pill: #121314;
+    --nd-text-inverted: #09090b;
 }
