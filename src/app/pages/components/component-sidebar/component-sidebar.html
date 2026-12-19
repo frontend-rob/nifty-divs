@@ -9,8 +9,9 @@
                 <ul class="sidebar-links">
                     @for (link of section.links; track link.id) {
                     <li>
-                        <a class="sidebar-link" [routerLink]="link.route" routerLinkActive="active"
-                            (click)="close.emit()">
+                        <a class="sidebar-link" (click)="close.emit()"
+                        [routerLink]="link.route" routerLinkActive="active"
+                        [class.active]="link.id === 'introduction' && router.url === '/get-started'">
                             {{ link.label }}
                         </a>
                     </li>

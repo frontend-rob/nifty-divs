@@ -1,3 +1,5 @@
+@use '../abstracts/mixins' as mixins;
+
 @font-face {
     font-family: Geist;
     font-style: normal;
@@ -27,7 +29,7 @@
 h1,
 h2,
 h3 {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--nd-text-primary);
     text-wrap: pretty;
 }
@@ -49,4 +51,21 @@ a.btn {
 
 code {
     font-family: var(--nd-font-mono);
+}
+
+.docs-title {
+    margin-bottom: var(--nd-spacing-lg);
+    font-size: clamp(2rem, -0.5rem + 6.25vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -3%;
+    text-wrap: balance;
+}
+
+.docs-description {
+    font-size: var(--nd-text-base);
+    font-weight: 350;
+    line-height: 1.5;
+    color: var(--nd-text-secondary);
+    text-wrap: balance;
 }

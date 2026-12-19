@@ -45,7 +45,7 @@ footer {
     font-size: clamp(2.00rem, calc(-0.500rem + 6.250vw), 2.50rem);
     line-height: 1.125;
     text-align: center;
-    letter-spacing: -0.025em;
+    letter-spacing: -3%;
     text-wrap: balance;
 }
 
@@ -61,6 +61,7 @@ footer {
 
 .font-accent {
     font-family: var(--nd-font-accent);
+    letter-spacing: -3%;
     text-decoration: underline var(--nd-col-brand);
     text-underline-offset: 0.125em;
 }
@@ -87,6 +88,7 @@ footer {
     .logo-text {
         font-family: var(--nd-font-accent);
         font-size: var(--nd-text-xl);
+        letter-spacing: -3%;
     }
 
     .logo-pill {

@@ -43,11 +43,11 @@
     line-height: 1.5;
     color: var(--nd-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 3%;
 }
 
 .sidebar-links {
-    @include mixins.flex-column($gap: var(--nd-spacing-sm));
+    @include mixins.flex-column($gap: var(--nd-spacing-xxs));
     width: 100%;
     padding: 0;
     margin: 0;
@@ -62,21 +62,23 @@
     @include mixins.flex-row-start($gap: var(--nd-spacing-sm));
     width: 100%;
     min-height: 1.5rem;
-    padding: 0 var(--nd-spacing-md);
+    padding: var(--nd-spacing-sm) var(--nd-spacing-md);
     font-size: var(--nd-text-sm);
     font-weight: 400;
     color: var(--nd-text-secondary);
     text-decoration: none;
+    border-radius: var(--nd-rounded-sm);
     transition: transform var(--nd-transition-base) var(--nd-ease-out);
 
     &:hover {
         color: var(--nd-text-primary);
-        transform: translateX(2px);
+        background-color: var(--nd-col-neutral-1);
     }
 
     &.active {
-        font-weight: 500;
+        font-weight: 400;
         color: var(--nd-text-primary);
+        background-color: var(--nd-col-neutral-1);
     }
 }
 

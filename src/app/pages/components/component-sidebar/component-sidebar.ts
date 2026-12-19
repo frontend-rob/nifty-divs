@@ -1,6 +1,6 @@
 
-import { Component, input, output } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject, input, output } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { COMPONENT_REGISTRY } from '../../../features/components/component-registry';
 
 type ComponentEntry = typeof COMPONENT_REGISTRY[number];
@@ -28,6 +28,9 @@ interface SidebarSection {
 })
 export class ComponentSidebar {
 
+    /** Router instance for navigation. */
+    readonly router = inject(Router);
+
     /** Controls sidebar visibility. */
     readonly open = input(false);
 
@@ -38,8 +41,7 @@ export class ComponentSidebar {
     readonly sections = this.createSidebarSections(COMPONENT_REGISTRY);
 
     /** Formats the category title for display in the sidebar. */
-    private createSidebarSections(components: readonly ComponentEntry[]
-    ): SidebarSection[] {
+    private createSidebarSections(components: readonly ComponentEntry[]): SidebarSection[] {
         const groups = new Map<string, SidebarLink[]>();
 
         for (const component of components) {
@@ -57,7 +59,7 @@ export class ComponentSidebar {
         return Array.from(groups, ([category, links]) => ({
             id: category,
             title: this.formatCategoryTitle(category),
-            links: this.sortSidebarLinks(links)
+            links: this.sortSidebarLinks(links, category)
         }));
     }
 
@@ -67,7 +69,15 @@ export class ComponentSidebar {
     }
 
     /** Sorts the sidebar links alphabetically by their label. */
-    private sortSidebarLinks(links: SidebarLink[]): SidebarLink[] {
+    private sortSidebarLinks(links: SidebarLink[], category: string): SidebarLink[] {
+        if (category === 'get started') {
+            const order = ['introduction', 'favorites'];
+
+            return [...links].sort((a, b) =>
+                order.indexOf(a.id) - order.indexOf(b.id)
+            );
+        }
+
         return [...links].sort((a, b) =>
             a.label.localeCompare(b.label, 'en', {
                 sensitivity: 'base'
