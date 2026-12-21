@@ -1,7 +1,53 @@
-<div class="docs-section">
-    <h2 class="docs-title">Introduction</h2>
-    <p class="docs-description">
-        Nifty Divs is a free, open source library of {{ componentCount }} animated Angular components and backgrounds. Customize them in
-        the browser, then add the source to your project.
-    </p>
-</div>
+<article class="docs-article">
+    <div class="docs-section">
+        <h2 class="docs-title">Introduction</h2>
+        <p class="docs-paragraph">
+            Nifty Divs is a free, open-source collection of {{ componentCount }} Angular components, animations and
+            backgrounds. Explore creative ideas, experiment with different settings and customize everything right in
+            your browser.
+        </p>
+        <p class="docs-paragraph">
+            Found something you like? Simply copy the source code into your project and make it your own.
+        </p>
+    </div>
+    <div class="docs-section">
+        <h3 class="docs-subtitle">What's inside</h3>
+        <p class="docs-paragraph">
+            Browse all {{ componentCount }} components across different categories.
+        </p>
+        <div class="docs-cta-wrapper">
+            @for (ctaItem of ctaItems; track ctaItem.title) {
+            <div class="cta-item">
+                <div class="cta-item-icon">
+                    <svg [lucideIcon]="ctaItem.icon"></svg>
+                </div>
+                <div class="cta-item-inner">
+                    <h3 class="category-title">
+                        {{ ctaItem.title }}
+                        <span class="category-badge">{{ getCategoryCount(ctaItem.category) }}</span>
+                    </h3>
+                    <p class="category-description">{{ ctaItem.description }}</p>
+                </div>
+                <svg lucideArrowUpRight></svg>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="docs-section">
+        <h3 class="docs-subtitle">Principles</h3>
+        <p class="docs-paragraph">
+            Nifty Divs exists to make expressive interfaces easy to build, and free. Four ideas shape every component:
+        </p>
+        <div class="principles-wrapper">
+            @for (principle of principles; track principle.title) {
+            <div class="principle-item">
+                <h3 class="principle-title">{{ principle.title }}</h3>
+                <p class="principle-description">
+                    {{ principle.description }}
+                </p>
+            </div>
+            }
+        </div>
+    </div>
+
+</article>

@@ -53,19 +53,36 @@ code {
     font-family: var(--nd-font-mono);
 }
 
+article {
+    @include mixins.flex-column($gap: var(--nd-spacing-5xl));
+}
+
 .docs-title {
     margin-bottom: var(--nd-spacing-lg);
-    font-size: clamp(2rem, -0.5rem + 6.25vw, 2.5rem);
+    font-size: clamp(var(--nd-text-2xl), -0.5rem + 6.25vw, var(--nd-text-3xl));
     font-weight: 500;
     line-height: 1;
     letter-spacing: -3%;
     text-wrap: balance;
 }
 
-.docs-description {
+.docs-subtitle {
+    margin-bottom: var(--nd-spacing-md);
+    font-size: clamp(var(--nd-text-lg), -0.5rem + 4.5vw, var(--nd-text-xl));
+    font-weight: 500;
+    line-height: 1.125;
+    letter-spacing: -1%;
+}
+
+.docs-paragraph {
+    margin-bottom: var(--nd-spacing-lg);
     font-size: var(--nd-text-base);
     font-weight: 350;
     line-height: 1.5;
     color: var(--nd-text-secondary);
     text-wrap: balance;
+
+    &:last-child {
+            margin-bottom: 0;
+        }
 }

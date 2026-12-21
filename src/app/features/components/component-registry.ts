@@ -26,14 +26,14 @@ export const COMPONENT_REGISTRY: ComponentDefinition[] = [
     {
         id: 'text-reveal',
         title: 'Text Reveal',
-        category: 'text animations',
+        category: 'text-animations',
         route: '/text-animations/text-reveal',
         isComponent: true
     },
     {
         id: 'typewriter',
         title: 'Typewriter',
-        category: 'text animations',
+        category: 'text-animations',
         route: '/text-animations/typewriter',
         isComponent: true
     },
@@ -49,7 +49,7 @@ export const COMPONENT_REGISTRY: ComponentDefinition[] = [
     {
         id: 'pulse-heart^',
         title: 'Pulse Heart',
-        category: 'micro interactions',
+        category: 'micro-interactions',
         route: '/micro/pulse-heart',
         isComponent: true
     },
