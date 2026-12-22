@@ -1,21 +1,33 @@
 @use '../../../../styles/abstracts/mixins';
 
-.docs-cta-wrapper {
-    @include mixins.flex-column($gap:var(--nd-spacing-sm));
-    align-items: stretch;
+.docs-article {
+    width: 100%;
+    max-width: var(--nd-breakpoint-md);
+    margin: 0 auto var(--nd-spacing-4xl);
+    
 }
 
+.docs-section {
+    display: block;
+    width: 100%;
+}
+
+.docs-cta-wrapper {
+    @include mixins.flex-column($gap: var(--nd-spacing-sm));
+    align-items: stretch;
+}
 
 .cta-item {
     @include mixins.flex-row-between($gap: var(--nd-spacing-lg));
     padding: var(--nd-spacing-sm);
     padding-right: var(--nd-spacing-lg);
-    background-color: var(--nd-col-neutral-1);
+    background-color: var(--nd-surface);
     border-radius: var(--nd-rounded-xl);
+    box-shadow: var(--nd-shadow-frame);
 
     &:hover {
         cursor: pointer;
-        background-color: var(--nd-col-neutral-2);
+        background-color: var(--nd-surface-elevated);
 
         & svg {
             color: var(--nd-text-primary);
@@ -37,6 +49,7 @@
     background-color: var(--nd-bg-base);
     border-radius: var(--nd-rounded-md);
     border-shape: squircle;
+    box-shadow: var(--nd-shadow-inset);
 
     & svg {
         width: 1.75rem;
@@ -47,7 +60,7 @@
 }
 
 .cta-item-inner {
-    @include mixins.flex-column($gap: var(--nd-spacing-sm));
+    @include mixins.flex-column;
     flex: 1;
 }
 
@@ -60,7 +73,7 @@
 
 .principle-item {
     padding: var(--nd-spacing-lg) var(--nd-spacing-xl);
-    background-color: var(--nd-col-neutral-1);
+    background-color: var(--nd-surface);
     border-radius: var(--nd-rounded-lg);
 }
 
@@ -75,6 +88,7 @@
     font-weight: var(--nd-font-weight-bold);
     font-weight: 500;
     color: var(--nd-text-primary);
+    letter-spacing: -.01em;
 }
 
 .category-description,
@@ -84,7 +98,21 @@
 }
 
 .category-badge {
+    padding: var(--nd-spacing-xs) var(--nd-spacing-md);
+    font-size: var(--nd-text-xs);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: var(--nd-text-muted);
+    color: var(--nd-text-secondary);
+    background-color: var(--nd-bg-base);
+    border-radius: var(--nd-rounded-full);
+}
+
+@media (width <=40rem) {
+    .cta-item {
+        align-items: start;
+    }
+
+    .principles-wrapper {
+        grid-template-columns: 1fr;
+    }
 }

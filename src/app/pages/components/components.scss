@@ -1,13 +1,21 @@
 .components-section {
     display: flex;
+    gap: var(--nd-spacing-3xl);
     width: 100%;
-    max-width: 90rem;
+    max-width: var(--nd-breakpoint-2xl);
     min-height: calc(100dvh - 4.5rem);
+    padding: 0 var(--nd-spacing-3xl);
     margin: 0 auto;
 }
 
 .components-content {
     flex: 1;
     min-width: 0;
-    padding: var(--nd-spacing-3xl);
+}
+
+@media (width <=48rem) {
+    .components-section {
+        padding: 0 var(--nd-spacing-lg);
+    }
+
 }

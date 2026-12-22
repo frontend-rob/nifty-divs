@@ -5,14 +5,14 @@
     @include mixins.flex-row-start;
     position: relative;
     width: 100%;
-    max-width: 90rem;
+    max-width: var(--nd-breakpoint-2xl);
     height: 4.5rem;
     margin: 0 auto;
     overflow: hidden;
     user-select: none;
     background-color: var(--nd-bg-backdrop);
-    border-top: 1px solid var(--nd-col-neutral-1);
-    border-bottom: 1px solid var(--nd-col-neutral-1);
+    border-top: 1px solid var(--nd-border-subtle);
+    border-bottom: 1px solid var(--nd-border-subtle);
     mask-image: linear-gradient(to right,
             transparent 0%,
             black 10%,

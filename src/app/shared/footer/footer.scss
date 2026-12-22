@@ -3,15 +3,15 @@
 
 footer {
     width: 100%;
-    max-width: 90rem;
-    padding: 0 var(--nd-spacing-3xl) var(--nd-spacing-3xl);
-    margin: 0 auto;
+    max-width: var(--nd-breakpoint-2xl);
+    padding: 0 var(--nd-spacing-3xl);
+    margin: 0 auto var(--nd-spacing-4xl);
 }
 
 .footer-inner {
     width: 100%;
     padding: var(--nd-spacing-xs);
-    border: 1px solid var(--nd-col-neutral-1);
+    border: 1px solid var(--nd-border-subtle);
     border-radius: var(--nd-rounded-2xl);
 }
 
@@ -25,8 +25,8 @@ footer {
     @include mixins.flex-column-center($gap: var(--nd-spacing-4xl));
     width: 100%;
     padding: var(--nd-spacing-5xl) var(--nd-spacing-lg);
-    background-color: var(--nd-surface-1);
-    border: 1px solid var(--nd-col-neutral-1);
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-border-subtle);
     border-radius: var(--nd-rounded-xl);
 
     a.btn:hover {

@@ -13,8 +13,8 @@
     @include mixins.flex-column($gap: var(--nd-spacing-xs));
     min-width: 12rem;
     padding: var(--nd-spacing-sm);
-    background-color: var(--nd-surface-1);
-    border: 1px solid var(--nd-col-neutral-1);
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-border-subtle);
     border-radius: var(--nd-rounded-md);
 }
 

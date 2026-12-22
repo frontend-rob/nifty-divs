@@ -7,7 +7,7 @@
         <nav>
             <a class="nav-item" routerLink="/get-started">Components</a>
             <a class="nav-item" routerLink="/studies">Studies</a>
-            <button class="btn btn-outline btn-square" aria-label="Toggle theme" title="Toggle theme"
+            <button class="btn btn-neutral btn-square" aria-label="Toggle theme" title="Toggle theme"
                 (click)="themeToggle.emit()" [attr.aria-label]="theme() === 'dark'
                     ? 'Switch to light mode'
                     : 'Switch to dark mode'">
@@ -17,7 +17,7 @@
                 <svg lucideSun></svg>
                 }
             </button>
-            <button class="menu-toggle btn btn-square btn-outline" aria-controls="main-menu" title="Toggle menu"
+            <button class="menu-toggle btn btn-neutral btn-square" aria-controls="main-menu" title="Toggle menu"
                 [attr.aria-label]="navigation.menuOpen()
                     ? 'Close menu'
                     : 'Open menu'" [attr.aria-expanded]="navigation.menuOpen()" (click)="navigation.toggle()">
