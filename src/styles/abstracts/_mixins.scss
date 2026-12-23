@@ -93,20 +93,16 @@
 
 // Button has icons
 @mixin button-icons {
-    >svg {
+    >hugeicons-icon {
         flex: none;
-        width: 1.125rem;
-        height: 1.125rem;
-        aspect-ratio: 1 / 1;
-        stroke: currentcolor;
         transition: stroke var(--nd-transition-fast) var(--nd-ease-out);
     }
 
-    &:has(> :is(svg):first-child + span) {
+    &:has(> :is(hugeicons-icon):first-child + span) {
         padding-inline-start: var(--nd-spacing-2xl);
     }
 
-    &:has(> span + :is(svg):last-child) {
+    &:has(> span + :is(hugeicons-icon):last-child) {
         padding-inline-end: var(--nd-spacing-2xl);
     }
 }

@@ -7,7 +7,7 @@
 
 .btn-neutral {
     @include button-hover($background: var(--nd-surface-hover), $color: var(--nd-text-primary));
-    color: var(--nd-text-primary);
+    color: var(--nd-text-secondary);
     background-color: var(--nd-surface);
     box-shadow: var(--nd-shadow-control);
 }

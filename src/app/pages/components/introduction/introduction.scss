@@ -24,22 +24,22 @@
     background-color: var(--nd-surface);
     border-radius: var(--nd-rounded-xl);
     box-shadow: var(--nd-shadow-frame);
+    transition: background-color var(--nd-transition-fast) var(--nd-ease-out);
 
-    &:hover {
-        cursor: pointer;
-        background-color: var(--nd-surface-elevated);
-
-        & svg {
-            color: var(--nd-text-primary);
+    >hugeicons-icon {
+            color: var(--nd-text-muted);
+            transition: color, transform var(--nd-transition-fast) var(--nd-ease-out);
         }
-    }
-
-    & svg {
-        width: 1rem;
-        height: 1rem;
-        color: var(--nd-text-secondary);
-        stroke-width: 1.75;
-    }
+    
+        &:hover {
+            cursor: pointer;
+            background-color: var(--nd-surface-elevated);
+            
+            >hugeicons-icon {
+                color: var(--nd-text-primary);
+                transform: scale(1.15);
+            }
+        }
 }
 
 .cta-item-icon {
@@ -51,11 +51,8 @@
     border-shape: squircle;
     box-shadow: var(--nd-shadow-inset);
 
-    & svg {
-        width: 1.75rem;
-        height: 1.75rem;
+    hugeicons-icon {
         color: var(--nd-text-primary);
-        stroke-width: 1.5;
     }
 }
 

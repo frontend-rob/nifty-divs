@@ -12,9 +12,9 @@
                     ? 'Switch to light mode'
                     : 'Switch to dark mode'">
                 @if (theme() === 'dark') {
-                <svg lucideMoon></svg>
+                <hugeicons-icon [icon]="Moon02Icon" [size]="18" color="currentColor" [strokeWidth]="2" />
                 } @else {
-                <svg lucideSun></svg>
+                <hugeicons-icon [icon]="Sun03Icon" [size]="18" color="currentColor" [strokeWidth]="2" />
                 }
             </button>
             <button class="menu-toggle btn btn-neutral btn-square" aria-controls="main-menu" title="Toggle menu"
@@ -22,9 +22,9 @@
                     ? 'Close menu'
                     : 'Open menu'" [attr.aria-expanded]="navigation.menuOpen()" (click)="navigation.toggle()">
                 @if (navigation.menuOpen()) {
-                <svg lucideX></svg>
+                <hugeicons-icon [icon]="XIcon" [size]="18" color="currentColor" [strokeWidth]="2" />
                 } @else {
-                <svg lucideTextAlignJustifyEnd></svg>
+                <hugeicons-icon [icon]="Menu01Icon" [size]="18" color="currentColor" [strokeWidth]="2" />
                 }
             </button>
         </nav>

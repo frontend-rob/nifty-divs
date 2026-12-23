@@ -19,7 +19,7 @@
             @for (ctaItem of ctaItems; track ctaItem.title) {
             <div class="cta-item">
                 <div class="cta-item-icon">
-                    <svg [lucideIcon]="ctaItem.icon"></svg>
+                    <hugeicons-icon [icon]="ctaItem.icon" [size]="24" color="currentColor" [strokeWidth]="1.5" />
                 </div>
                 <div class="cta-item-inner">
                     <h3 class="category-title">
@@ -28,7 +28,7 @@
                     </h3>
                     <p class="category-description">{{ ctaItem.description }}</p>
                 </div>
-                <svg lucideArrowUpRight></svg>
+                <hugeicons-icon [icon]="ArrowUpRight01Icon" [size]="16" color="currentColor" [strokeWidth]="2" />
             </div>
             }
         </div>

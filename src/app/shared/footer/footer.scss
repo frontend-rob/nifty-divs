@@ -31,7 +31,7 @@ footer {
     box-shadow: var(--nd-shadow-inset);
 
     a.btn:hover {
-        svg {
+        hugeicons-icon {
             transform: translateX(var(--nd-spacing-xs));
             transition: transform var(--nd-transition-base) var(--nd-ease-out);
         }
