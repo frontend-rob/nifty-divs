@@ -1,5 +1,5 @@
 
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { COMPONENT_REGISTRY } from '../../../features/components/component-registry';
 
@@ -39,6 +39,9 @@ export class ComponentSidebar {
 
     /** Navigation sections generated from the component registry. */
     readonly sections = this.createSidebarSections(COMPONENT_REGISTRY);
+
+    /** Tracks whether the sidebar has been scrolled. */
+    readonly isScrolled = signal(false);
 
     /** Formats the category title for display in the sidebar. */
     private createSidebarSections(components: readonly ComponentEntry[]): SidebarSection[] {
@@ -83,5 +86,11 @@ export class ComponentSidebar {
                 sensitivity: 'base'
             })
         );
+    }
+
+    /** Handles the scroll event for the sidebar. */
+    onSidebarScroll(event: Event): void {
+        const element = event.target as HTMLElement;
+        this.isScrolled.set(element.scrollTop > 0);
     }
 }

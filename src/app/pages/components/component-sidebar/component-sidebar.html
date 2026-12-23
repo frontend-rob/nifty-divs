@@ -1,24 +1,26 @@
 <aside class="component-sidebar" [class.open]="open()">
-    <nav aria-label="Component navigation">
-        <div class="sidebar-sections">
-            @for (section of sections; track section.id) {
-            <section class="sidebar-section">
-                <h2 class="sidebar-heading">
-                    {{ section.title }}
-                </h2>
-                <ul class="sidebar-links">
-                    @for (link of section.links; track link.id) {
-                    <li>
-                        <a class="sidebar-link" (click)="close.emit()"
-                        [routerLink]="link.route" routerLinkActive="active"
-                        [class.active]="link.id === 'introduction' && router.url === '/get-started'">
-                            {{ link.label }}
-                        </a>
-                    </li>
-                    }
-                </ul>
-            </section>
-            }
-        </div>
-    </nav>
+    <div class="sidebar-scroll" [class.scrolled]="isScrolled()" (scroll)="onSidebarScroll($event)">
+        <nav aria-label="Component navigation">
+            <div class="sidebar-sections">
+                @for (section of sections; track section.id) {
+                <section class="sidebar-section">
+                    <h2 class="sidebar-heading">
+                        {{ section.title }}
+                    </h2>
+                    <ul class="sidebar-links">
+                        @for (link of section.links; track link.id) {
+                        <li>
+                            <a class="sidebar-link" (click)="close.emit()" [routerLink]="link.route"
+                                routerLinkActive="active"
+                                [class.active]="link.id === 'introduction' && router.url === '/get-started'">
+                                {{ link.label }}
+                            </a>
+                        </li>
+                        }
+                    </ul>
+                </section>
+                }
+            </div>
+        </nav>
+    </div>
 </aside>

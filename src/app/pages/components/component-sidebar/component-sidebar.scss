@@ -3,7 +3,7 @@
 
 :host {
     position: sticky;
-    top: 4.5rem;
+    top: calc(4.5rem + 1px);
     display: block;
     flex: 0 0 16rem;
     align-self: flex-start;
@@ -14,16 +14,61 @@
 }
 
 .component-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     height: 100%;
+    max-height: calc(100dvh - 6rem);
+    overflow: hidden;
+    background-color: var(--nd-surface-menu);
+    border-radius: var(--nd-rounded-xl);
+    box-shadow: var(--nd-shadow-frame);
+
+    &::before,
+    &::after {
+        position: absolute;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        pointer-events: none;
+        content: '';
+    }
+
+    &::before {
+        top: 0;
+        height: var(--nd-spacing-2xl);
+        background: linear-gradient(to bottom,
+                var(--nd-surface-menu),
+                transparent);
+        opacity: 0;
+        transition: opacity var(--nd-transition-base) var(--nd-ease-out);
+    }
+
+    &:has(.sidebar-scroll.scrolled)::before {
+        opacity: 1;
+    }
+
+    &::after {
+        bottom: 0;
+        height: var(--nd-spacing-4xl);
+        background: linear-gradient(to top, var(--nd-surface-menu), transparent);
+    }
+}
+
+.sidebar-scroll {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
     padding: var(--nd-spacing-xl) var(--nd-spacing-md);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-color: var(--nd-col-neutral-2) transparent;
-    scrollbar-width: thin;
-    background-color: var(--nd-surface-menu);
-    border: 1px solid var(--nd-border-subtle);
-    border-radius: var(--nd-rounded-lg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .sidebar-sections {
@@ -68,8 +113,9 @@
     font-size: var(--nd-text-sm);
     font-weight: 400;
     color: var(--nd-text-secondary);
+    letter-spacing: -0.5%;
     text-decoration: none;
-    border-radius: var(--nd-rounded-sm);
+    border-radius: calc(var(--nd-rounded-xl) - var(--nd-spacing-md));
     transition: transform var(--nd-transition-base) var(--nd-ease-out);
 
     &:hover {
@@ -81,6 +127,7 @@
         font-weight: 400;
         color: var(--nd-text-primary);
         background-color: var(--nd-bg-base);
+        border-radius: calc(var(--nd-rounded-xl) - var(--nd-spacing-md));
         box-shadow: var(--nd-shadow-control);
     }
 }

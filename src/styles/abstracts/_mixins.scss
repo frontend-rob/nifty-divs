@@ -95,8 +95,8 @@
 @mixin button-icons {
     >svg {
         flex: none;
-        width: 1.25rem;
-        height: 1.25rem;
+        width: 1.125rem;
+        height: 1.125rem;
         aspect-ratio: 1 / 1;
         stroke: currentcolor;
         transition: stroke var(--nd-transition-fast) var(--nd-ease-out);

@@ -11,8 +11,9 @@ footer {
 .footer-inner {
     width: 100%;
     padding: var(--nd-spacing-xs);
-    border: 1px solid var(--nd-border-subtle);
+    background-color: var(--nd-surface);
     border-radius: var(--nd-rounded-2xl);
+    box-shadow: var(--nd-shadow-frame);
 }
 
 .footer-card {
@@ -25,9 +26,9 @@ footer {
     @include mixins.flex-column-center($gap: var(--nd-spacing-4xl));
     width: 100%;
     padding: var(--nd-spacing-5xl) var(--nd-spacing-lg);
-    background-color: var(--nd-surface);
-    border: 1px solid var(--nd-border-subtle);
-    border-radius: var(--nd-rounded-xl);
+    background-color: var(--nd-bg-base);
+    border-radius: calc(var(--nd-rounded-2xl) - var(--nd-spacing-xxs));
+    box-shadow: var(--nd-shadow-inset);
 
     a.btn:hover {
         svg {
