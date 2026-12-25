@@ -1,0 +1,33 @@
+@if (demo(); as demo) {
+<main class="component-detail">
+
+    <!-- Header -->
+    <header class="component-detail-header">
+        <h1 class="component-detail-title">
+            {{ demo.title }}
+        </h1>
+
+        <p class="component-detail-description">
+            {{ demo.description }}
+        </p>
+    </header>
+
+    <!-- Toolbar -->
+    <app-component-toolbar />
+
+    <!-- Preview -->
+    <app-component-preview [component]="demo.component" />
+
+    <!-- Code -->
+    <app-component-code />
+
+    <!-- Customize -->
+     <app-component-customize />
+
+    <!-- Overview -->
+     <app-component-overview />
+
+</main>
+} @else {
+<p>Component not found.</p>
+}
