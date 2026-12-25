@@ -38,9 +38,7 @@
     &::before {
         top: 0;
         height: var(--nd-spacing-2xl);
-        background: linear-gradient(to bottom,
-                var(--nd-surface-menu),
-                transparent);
+        background: linear-gradient(to bottom, var(--nd-surface-menu), transparent);
         opacity: 0;
         transition: opacity var(--nd-transition-base) var(--nd-ease-out);
     }
@@ -162,6 +160,11 @@
         background-color: var(--nd-bg-base);
         border-radius: unset;
         box-shadow: unset;
+
+        &::before,
+        &::after {
+            background: inherit;
+        }
     }
 
     .sidebar-link {

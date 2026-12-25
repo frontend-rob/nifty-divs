@@ -13,7 +13,7 @@
 }
 
 .hero-content-inner {
-    @include mixins.flex-column-center($gap: var(--nd-spacing-3xl));
+    @include mixins.flex-column-center($gap: var(--nd-spacing-2xl));
     text-align: center;
 
     .hero-title {
@@ -38,6 +38,27 @@
         line-height: 1.5;
         color: var(--nd-text-secondary);
         text-wrap: balance;
+    }
+
+    .hero-framework {
+        display: inline-flex;
+        gap: var(--nd-spacing-xs);
+        align-items: center;
+        font-size: clamp(var(--nd-text-sm), calc(0.647rem + 0.735vw), var(--nd-text-base));
+        font-weight: 300;
+        color: var(--nd-text-secondary);
+    }
+
+    .hero-framework-icon {
+        display: inline-flex;
+        gap: var(--nd-spacing-xs);
+        align-items: center;
+
+        svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--nd-text-secondary);
+        }
     }
 
     .tag-line {
