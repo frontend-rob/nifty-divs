@@ -1,33 +1,85 @@
 <nav class="component-detail-toolbar" aria-label="Component actions">
-
-    <div class="component-detail-toolbar-view">
-        <button type="button" class="toolbar-button active">
+    <!-- Tab selection -->
+    <div class="button-group">
+        <button type="button" class="btn btn-ghost btn-controls"
+            [class.active]="activeTab() === 'preview'"
+            (click)="setActiveTab('preview')">
+            <hugeicons-icon [icon]="ViewIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
             Preview
         </button>
-
-        <button type="button" class="toolbar-button">
+        <button type="button" class="btn btn-ghost btn-controls"
+            [class.active]="activeTab() === 'code'"
+            (click)="setActiveTab('code')">
+            <hugeicons-icon [icon]="CodeXmlIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
             Code
         </button>
     </div>
-
-    <div class="component-detail-toolbar-actions">
-        <button type="button" class="toolbar-button">
-            Desktop
-        </button>
-
-        <button type="button" class="toolbar-button">
-            Mobile
-        </button>
-
-        <button type="button" class="toolbar-button">
-            Like
-        </button>
-
-        <button type="button" class="toolbar-button">
-            Share
-        </button>
+    <!-- Desktop actions -->
+    <div class="button-actions">
+        @if (activeTab() === 'preview') {
+        <div class="button-group">
+            <button type="button" class="btn btn-ghost btn-controls"
+                [class.active]="previewMode() === 'desktop'"
+                (click)="setPreviewMode('desktop')"
+                aria-label="Desktop preview">
+                <hugeicons-icon [icon]="ComputerIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            </button>
+            <button type="button" class="btn btn-ghost btn-controls"
+                [class.active]="previewMode() === 'mobile'"
+                (click)="setPreviewMode('mobile')"
+                aria-label="Mobile preview">
+                <hugeicons-icon [icon]="SmartPhone01Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            </button>
+        </div>
+        }
+        <div class="button-group">
+            <button type="button" class="btn btn-ghost btn-controls"
+                [class.active]="isLiked()"
+                [class.liked]="isLiked()"
+                [attr.aria-pressed]="isLiked()"
+                [attr.aria-label]="isLiked() ? 'Remove from favorites' : 'Add to favorites'"
+                (click)="likeThisComponent()">
+                <hugeicons-icon [icon]="HeartIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            </button>
+            <button type="button" class="btn btn-ghost btn-controls"
+                (click)="copyShareLink()"
+                aria-label="Copy share link">
+                <hugeicons-icon [icon]="Share08Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            </button>
+        </div>
     </div>
-
+    <!-- Mobile actions -->
+    <div class="mobile-menu" #mobileMenu>
+        <button type="button" class="btn btn-neutral btn-square"
+            (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="isMobileMenuOpen()"
+            aria-haspopup="true"
+            aria-label="Open actions menu">
+            <hugeicons-icon [icon]="MoreHorizontalIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+        </button>
+        @if (isMobileMenuOpen()) {
+        <div class="mobile-menu-content">
+            <div type="button" class="mobile-menu-item"
+                [class.active]="isLiked()"
+                [class.liked]="isLiked()"
+                [attr.aria-pressed]="isLiked()"
+                (click)="likeThisComponent()">
+                <hugeicons-icon [icon]="HeartIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+                {{ isLiked() ? 'Remove from favorites' : 'Add to favorites' }}
+            </div>
+            <div type="button" class="mobile-menu-item" (click)="copyShareLink()">
+                <hugeicons-icon [icon]="Share08Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+                Copy share link
+            </div>
+        </div>
+        }
+    </div>
 </nav>
-
-<p>component-toolbar works!</p>
+@if (notification()) {
+    <div class="toast-notification-wrapper" role="status" aria-live="polite">
+        <div class="notification-icon">
+            <hugeicons-icon [icon]="CheckIcon" [size]="24" color="currentColor" [strokeWidth]="1.75" />
+        </div>
+        {{ notification() }}
+    </div>
+}

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DEMO_REGISTRY } from '../../features/components/demo-registry';
 import { ComponentToolbar } from '../component-toolbar/component-toolbar';
@@ -21,11 +21,18 @@ import { ComponentOverview } from '../component-overview/component-overview';
 })
 export class ComponentDetail {
 
+    /** Injected route to access route parameters */
     private readonly route = inject(ActivatedRoute);
 
+    /** Signal to track the active tab ('preview' or 'code') */
+    readonly activeTab = signal<'preview' | 'code'>('preview');
+
+    /** Signal to track the preview mode ('desktop' or 'mobile') */
+    readonly previewMode = signal<'desktop' | 'mobile'>('desktop');
+
+    /** Computed signal to get the current demo based on the route parameter */
     readonly demo = computed(() => {
         const id = this.route.snapshot.paramMap.get('id');
-
         return DEMO_REGISTRY.find(demo => demo.id === id);
     });
 }

@@ -1,0 +1,5 @@
+@use '../../../styles/abstracts/mixins' as mixins;
+
+.component-detail {
+    @include mixins.flex-column($gap: var(--nd-spacing-5xl));
+}

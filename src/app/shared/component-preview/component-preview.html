@@ -1,6 +1,13 @@
-<section class="component-detail-preview">
-    <div class="component-preview">
+<section class="component-preview-wrapper" #previewWrapper [class.is-resized]="previewWidth() !== null">
+    <div class="component-preview-panel" [style.width]="previewWidth() === null ? '100%' : previewWidth() + 'px'">
         <ng-container *ngComponentOutlet="component()" />
-        <p>component-preview works!</p>
+        <div class="preview-resize-handle" (pointerdown)="startResize($event)">
+            <hugeicons-icon [icon]="GripVerticalIcon" [size]="18" color="currentColor" [strokeWidth]="2" />
+        </div>
+        @if (showWidthIndicator()) {
+        <div class="preview-width-indicator">
+            {{ previewWidth() }} px
+        </div>
+        }
     </div>
 </section>

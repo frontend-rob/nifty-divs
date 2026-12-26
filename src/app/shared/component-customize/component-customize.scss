@@ -1,0 +1,31 @@
+@use '../../../styles/abstracts/mixins';
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.component-customize-wrapper {
+    @include mixins.flex-column;
+    min-height: 26rem;
+    padding: var(--nd-spacing-sm);
+    background-color: var(--nd-surface);
+    border-radius: var(--nd-rounded-2xl);
+    box-shadow: var(--nd-shadow-frame);
+}
+
+.component-panel-header {
+    @include mixins.flex-row-between;
+    padding: var(--nd-spacing-md);
+}
+
+.component-customize-panel {
+    @include mixins.flex-column-center;
+    flex: 1;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--nd-bg-base);
+    border-radius: calc(var(--nd-rounded-2xl) - var(--nd-spacing-sm));
+    box-shadow: var(--nd-shadow-inset);
+}

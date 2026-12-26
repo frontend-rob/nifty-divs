@@ -36,3 +36,28 @@
     height: 2.5rem;
     padding: var(--nd-spacing-sm);
 }
+
+.btn-controls {
+    @include button-hover($background: var(--nd-surface-hover), $color: var(--nd-text-primary));
+    height: 2rem;
+    padding: 0 var(--nd-spacing-sm);
+    font-weight: 300;
+    color: var(--nd-text-secondary);
+    border-radius: 8px;
+
+    &.active {
+        color: var(--nd-text-primary);
+        background-color: var(--nd-surface-active-control);
+        box-shadow: var(--nd-shadow-control);
+
+        &:hover {
+            background-color: var(--nd-surface-active-control);
+        }
+    }
+
+    &.liked {
+        > hugeicons-icon {
+            color: var(--nd-col-error);
+        }
+    }
+}

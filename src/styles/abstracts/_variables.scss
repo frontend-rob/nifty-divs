@@ -79,6 +79,8 @@
     --nd-surface-elevated: #f1f1f3;
     --nd-surface-hover: #e9e9eb;
     --nd-surface-menu: #fafafb;
+    --nd-surface-menu-elevated: #fff;
+    --nd-surface-active-control: #fff;
 
     // Borders
     --nd-border-primary: #d1d1d4;
@@ -88,19 +90,19 @@
     // Brand colors
     --nd-col-brand: #fde047;
     --nd-col-primary: #111113;
-    --nd-col-success: #1bb688;
+    --nd-col-success: #10b981;
     --nd-col-error: #ee2e55;
     --nd-col-on-brand: #111113;
     --nd-col-on-primary: #fff;
     --nd-col-on-success: #fff;
     --nd-col-on-error: #fff;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
-    --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 5%, transparent);
+    --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 12%, transparent);
     --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 5%, transparent);
     
     // Text
     --nd-text-primary: #111113;
-    --nd-text-secondary: #2f2f33;
+    --nd-text-secondary: #3f3f46;
     --nd-text-muted: #63636b;
     --nd-text-inverted: #fff;
 
@@ -122,6 +124,8 @@
     --nd-surface-elevated: #1b1b1e;
     --nd-surface-hover: #252528;
     --nd-surface-menu: #151517;
+    --nd-surface-menu-elevated: #1b1b1e;
+    --nd-surface-active-control: #252528;
 
     // Borders
     --nd-border-primary: #353538;
@@ -131,19 +135,19 @@
     // Brand colors
     --nd-col-brand:#ffe53b;
     --nd-col-primary: #fafafa;
-    --nd-col-success: #33a377;
+    --nd-col-success: #34d399;
     --nd-col-error: #d44166;
     --nd-col-on-brand: #0b0b0c;
     --nd-col-on-primary: #0b0b0c;
     --nd-col-on-success: #0b0b0c;
     --nd-col-on-error: #0b0b0c;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
-    --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 5%, transparent);
-    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 5%, transparent);
+    --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 8%, transparent);
+    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 10%, transparent);
     
     // Text
     --nd-text-primary: #fafafa;
-    --nd-text-secondary: #a4a4ab;
+    --nd-text-secondary: #a0a0ac;
     --nd-text-muted: #63636b;
     --nd-text-inverted: #0b0b0c;
 }

@@ -1,32 +1,27 @@
 @if (demo(); as demo) {
 <main class="component-detail">
-
-    <!-- Header -->
     <header class="component-detail-header">
-        <h1 class="component-detail-title">
+        <h2 class="component-title">
             {{ demo.title }}
-        </h1>
-
-        <p class="component-detail-description">
+        </h2>
+        <p class="component-description">
             {{ demo.description }}
         </p>
     </header>
-
-    <!-- Toolbar -->
-    <app-component-toolbar />
-
-    <!-- Preview -->
-    <app-component-preview [component]="demo.component" />
-
-    <!-- Code -->
+    <app-component-toolbar
+        [componentName]="demo.title"
+        [activeTab]="activeTab()"
+        (activeTabChange)="activeTab.set($event)"
+        [previewMode]="previewMode()"
+        (previewModeChange)="previewMode.set($event)"
+    />
+    @if (activeTab() === 'preview') {
+    <app-component-preview [component]="demo.component" [mode]="previewMode()" />
+    <app-component-customize />
+    <app-component-overview />
+    } @else {
     <app-component-code />
-
-    <!-- Customize -->
-     <app-component-customize />
-
-    <!-- Overview -->
-     <app-component-overview />
-
+    }
 </main>
 } @else {
 <p>Component not found.</p>

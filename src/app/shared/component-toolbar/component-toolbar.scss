@@ -1,0 +1,133 @@
+@use '../../../styles/abstracts/mixins';
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.component-detail-toolbar {
+    @include mixins.flex-row-between;
+}
+
+.button-group {
+    @include mixins.flex-row-center($gap: var(--nd-spacing-xs));
+    padding: var(--nd-spacing-xs);
+    background-color: var(--nd-surface);
+    border-radius: var(--nd-rounded-md);
+    box-shadow: var(--nd-shadow-control);
+}
+
+.button-actions {
+    @include mixins.flex-row-center($gap: var(--nd-spacing-sm));
+}
+
+.mobile-menu {
+    position: relative;
+    display: none;
+}
+
+.mobile-menu-content {
+    position: absolute;
+    top: var(--nd-spacing-5xl);
+    right: 0;
+    z-index: 10;
+    min-width: 14rem;
+    padding: var(--nd-spacing-sm);
+    background-color: var(--nd-surface-menu-elevated);
+    border: 1px solid var(--nd-border-subtle);
+    border-radius: 12px;
+    animation: menu-enter var(--nd-transition-base) var(--nd-ease-out) both;
+}
+
+.mobile-menu-item {
+    @include mixins.flex-row-start($gap: var(--nd-spacing-md));
+    padding: var(--nd-spacing-sm);
+    font-size: var(--nd-text-sm);
+    cursor: pointer;
+    border-radius: var(--nd-rounded-sm);
+
+    >hugeicons-icon {
+        color: var(--nd-text-muted);
+    }
+
+    &.liked {
+        >hugeicons-icon {
+            color: var(--nd-col-error);
+        }
+    }
+}
+
+.mobile-menu-item:hover {
+    background-color: var(--nd-surface-hover);
+}
+
+.toast-notification-wrapper {
+    @include mixins.flex-row-center($gap: var(--nd-spacing-md));
+    position: fixed;
+    right: var(--nd-spacing-3xl);
+    bottom: var(--nd-spacing-5xl);
+    width: max-content;
+    max-width: 100%;
+    padding: calc(var(--nd-spacing-xs) + 2px);
+    padding-right: var(--nd-spacing-lg);
+    font-size: var(--nd-text-sm);
+    font-weight: 400;
+    color: var(--nd-text-primary);
+    background-color: var(--nd-surface-menu);
+    border: 1px solid var(--nd-border-subtle);
+    border-radius: var(--nd-rounded-lg);
+    animation: toast-enter var(--nd-transition-slow) var(--nd-ease-out) both;
+}
+
+.notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--nd-bg-color-success);
+    border-radius: calc(var(--nd-rounded-lg) - 6px);
+
+    >hugeicons-icon {
+        color: var(--nd-col-success);
+    }
+}
+
+@media (width <=48rem) {
+    .button-actions {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .toast-notification-wrapper {
+        right: var(--nd-spacing-lg);
+        bottom: var(--nd-spacing-lg);
+    }
+}
+
+@keyframes menu-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--nd-spacing-3xl));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
