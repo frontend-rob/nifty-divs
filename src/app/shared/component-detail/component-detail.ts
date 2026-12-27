@@ -27,8 +27,11 @@ export class ComponentDetail {
     /** Signal to track the active tab ('preview' or 'code') */
     readonly activeTab = signal<'preview' | 'code'>('preview');
 
-    /** Signal to track the preview mode ('desktop' or 'mobile') */
-    readonly previewMode = signal<'desktop' | 'mobile'>('desktop');
+    /** Signal to track the preview mode ('desktop', 'tablet', 'mobile', or null) */
+    readonly previewMode = signal<'desktop' | 'tablet' | 'mobile' | null>('desktop');
+
+    /** Signal to track the current preview width */
+    readonly currentPreviewWidth = signal<number | null>(null);
 
     /** Computed signal to get the current demo based on the route parameter */
     readonly demo = computed(() => {

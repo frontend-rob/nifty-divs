@@ -1,1 +1,18 @@
-<p>favorites works!</p>
+<section class="favorites">
+    <h2 class="docs-title">Favorites</h2>
+
+    @for (demo of favoriteDemos(); track demo.id) {
+    <div class="favorite-item">
+        <h3>{{ demo.title }}</h3>
+        <p>{{ demo.description }}</p>
+
+        <button type="button" class="btn btn-neutral btn-square" (click)="removeFavorite(demo.id)">
+            X
+        </button>
+    </div>
+    } @empty {
+        <div class="empty-state">
+            <p>You haven't added any favorites yet.</p>
+        </div>
+    }
+</section>

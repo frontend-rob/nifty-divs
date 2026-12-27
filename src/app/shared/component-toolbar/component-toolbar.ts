@@ -1,10 +1,20 @@
-
-import { Component, ElementRef, effect, input, output, signal, viewChild } from '@angular/core';
+import { 
+    Component,
+    ElementRef,
+    OnDestroy,
+    computed,
+    inject,
+    input,
+    output,
+    signal,
+    viewChild } from '@angular/core';
+import { FavoritesService } from '../../services/favorites.service';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import {
     ViewIcon,
     CodeXmlIcon,
     ComputerIcon,
+    Tablet01Icon,
     SmartPhone01Icon,
     HeartIcon,
     Share08Icon,
@@ -21,27 +31,39 @@ import {
         '(document:click)': 'onDocumentClick($event)',
     },
 })
-export class ComponentToolbar {
+export class ComponentToolbar implements OnDestroy {
+
+    /** Injected service for managing favorite components */
+    private readonly favoritesService = inject(FavoritesService);
+
+    /** ID of the component being displayed in the toolbar */
+    readonly componentId = input.required<string>();
+
+    /** State indicating whether the component is liked */
+    readonly isLiked = computed(() =>
+        this.favoritesService.isFavorite(this.componentId())
+    );
 
     /** Active tab of the component toolbar ('preview' or 'code') */
     readonly activeTab = input<'preview' | 'code'>('preview');
 
-    /** Preview mode of the component toolbar ('desktop' or 'mobile') */
-    readonly previewMode = input<'desktop' | 'mobile'>('desktop');
-
-    /** Name of the component being displayed in the toolbar */
-    readonly componentName = input.required<string>();
-
+    /** Preview mode of the component toolbar ('desktop', 'tablet', 'mobile', or null) */
+    readonly previewMode = input<'desktop' | 'tablet' | 'mobile' | null>('desktop');
+    
     /** Event emitted when the active tab changes */
     readonly activeTabChange = output<'preview' | 'code'>();
 
     /** Event emitted when the preview mode changes */
-    readonly previewModeChange = output<'desktop' | 'mobile'>();
+    readonly previewModeChange = output<'desktop' | 'tablet' | 'mobile' | null>();
+
+    /** Event emitted when the preview width changes */
+    readonly previewWidth = input<number | null>(null);
 
     /** Icons used in the component toolbar */
     readonly ViewIcon = ViewIcon;
     readonly CodeXmlIcon = CodeXmlIcon;
     readonly ComputerIcon = ComputerIcon;
+    readonly Tablet01Icon = Tablet01Icon;
     readonly SmartPhone01Icon = SmartPhone01Icon;
     readonly HeartIcon = HeartIcon;
     readonly Share08Icon = Share08Icon;
@@ -51,28 +73,19 @@ export class ComponentToolbar {
     /** State indicating whether the mobile menu is open */
     readonly isMobileMenuOpen = signal(false);
 
-    /** State indicating whether the component is liked */
-    readonly isLiked = signal(false);
-
     /** Signal for displaying notifications */
     readonly notification = signal('');
 
     /** Reference to the mobile menu element */
     private readonly mobileMenu = viewChild<ElementRef<HTMLElement>>('mobileMenu');
 
-    /** Key used for storing favorites in local storage */
-    private readonly favoritesStorageKey = 'nifty-divs-favorites';
-
     /** Timeout ID for clearing notifications */
     private notificationTimeout?: ReturnType<typeof setTimeout>;
 
-    /** Constructor initializing the component toolbar */
-    constructor() {
-        effect(() => {
-            this.isLiked.set(
-                this.getFavorites().includes(this.componentName())
-            );
-        });
+
+    /** Cleans up resources when the component is destroyed */
+    ngOnDestroy() {
+        clearTimeout(this.notificationTimeout);
     }
 
     /** Sets the active tab of the component toolbar */
@@ -81,7 +94,7 @@ export class ComponentToolbar {
     }
 
     /** Sets the preview mode of the component toolbar */
-    setPreviewMode(mode: 'desktop' | 'mobile') {
+    setPreviewMode(mode: 'desktop' | 'tablet' | 'mobile') {
         this.previewModeChange.emit(mode);
     }
 
@@ -92,20 +105,11 @@ export class ComponentToolbar {
 
     /** Likes or unlikes the current component */
     likeThisComponent() {
-        const favorites = this.getFavorites();
-        const componentName = this.componentName();
-
-        if (favorites.includes(componentName)) {
-            const updatedFavorites = favorites.filter(name => name !== componentName);
-            localStorage.setItem(this.favoritesStorageKey, JSON.stringify(updatedFavorites));
-            this.isLiked.set(false);
-            this.showNotification('Removed from favorites');
-        } else {
-            favorites.push(componentName);
-            localStorage.setItem(this.favoritesStorageKey, JSON.stringify(favorites));
-            this.isLiked.set(true);
-            this.showNotification('Added to favorites');
-        }
+        const isLiked = this.favoritesService.isFavorite(this.componentId());
+        this.favoritesService.toggleFavorite(this.componentId());
+        this.showNotification(
+            isLiked ? 'Removed from favorites' : 'Added to favorites'
+        );
 
         this.isMobileMenuOpen.set(false);
     }
@@ -130,18 +134,12 @@ export class ComponentToolbar {
     /** Displays a notification for a limited time */
     showNotification(message: string) {
         this.notification.set(message);
-
+        
         clearTimeout(this.notificationTimeout);
 
         this.notificationTimeout = setTimeout(() => {
             this.notification.set('');
         }, 3000);
-    }
-
-    /** Retrieves the list of favorite components from local storage */
-    private getFavorites(): string[] {
-        const favorites = localStorage.getItem(this.favoritesStorageKey);
-        return favorites ? JSON.parse(favorites) as string[] : [];
     }
 
 }

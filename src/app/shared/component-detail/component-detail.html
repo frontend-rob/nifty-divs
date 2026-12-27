@@ -9,14 +9,20 @@
         </p>
     </header>
     <app-component-toolbar
-        [componentName]="demo.title"
+        [componentId]="demo.id"
         [activeTab]="activeTab()"
         (activeTabChange)="activeTab.set($event)"
         [previewMode]="previewMode()"
         (previewModeChange)="previewMode.set($event)"
+        [previewWidth]="currentPreviewWidth()"
     />
     @if (activeTab() === 'preview') {
-    <app-component-preview [component]="demo.component" [mode]="previewMode()" />
+    <app-component-preview
+        [component]="demo.component"
+        [mode]="previewMode()"
+        (previewWidthChange)="currentPreviewWidth.set($event)"
+        (previewModeChange)="previewMode.set($event)"
+    />
     <app-component-customize />
     <app-component-overview />
     } @else {

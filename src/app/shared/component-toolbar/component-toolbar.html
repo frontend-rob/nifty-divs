@@ -24,6 +24,14 @@
                 aria-label="Desktop preview">
                 <hugeicons-icon [icon]="ComputerIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
             </button>
+            @if (previewWidth() === null || (previewWidth() ?? 0) > 768) {
+                <button type="button" class="btn btn-ghost btn-controls btn-tablet"
+                    [class.active]="previewMode() === 'tablet'"
+                    (click)="setPreviewMode('tablet')"
+                    aria-label="Tablet preview">
+                    <hugeicons-icon [icon]="Tablet01Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+                </button>
+            }
             <button type="button" class="btn btn-ghost btn-controls"
                 [class.active]="previewMode() === 'mobile'"
                 (click)="setPreviewMode('mobile')"
@@ -59,7 +67,7 @@
         </button>
         @if (isMobileMenuOpen()) {
         <div class="mobile-menu-content">
-            <div type="button" class="mobile-menu-item"
+            <div class="mobile-menu-item"
                 [class.active]="isLiked()"
                 [class.liked]="isLiked()"
                 [attr.aria-pressed]="isLiked()"
@@ -67,7 +75,7 @@
                 <hugeicons-icon [icon]="HeartIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
                 {{ isLiked() ? 'Remove from favorites' : 'Add to favorites' }}
             </div>
-            <div type="button" class="mobile-menu-item" (click)="copyShareLink()">
+            <div class="mobile-menu-item" (click)="copyShareLink()">
                 <hugeicons-icon [icon]="Share08Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
                 Copy share link
             </div>
