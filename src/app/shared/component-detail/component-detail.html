@@ -19,11 +19,16 @@
     @if (activeTab() === 'preview') {
     <app-component-preview
         [component]="demo.component"
+        [componentInputs]="componentInputs()"
         [mode]="previewMode()"
         (previewWidthChange)="currentPreviewWidth.set($event)"
         (previewModeChange)="previewMode.set($event)"
     />
-    <app-component-customize />
+    <app-component-customize
+        [inputs]="demo.inputs"
+        [values]="componentInputs()"
+        (valuesChange)="componentInputs.set($event)"
+    />
     <app-component-overview />
     } @else {
     <app-component-code />

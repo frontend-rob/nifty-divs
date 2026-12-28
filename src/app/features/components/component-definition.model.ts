@@ -6,12 +6,19 @@ export interface DemoDefinition {
     description: string;
     category: string;
     component: Type<unknown>;
-    controls: ControlDefinition[];
+    inputs: ComponentInputDefinition[];
     code: ComponentCode;
 }
 
-interface BaseControlDefinition {
+/** Describes an input of an Angular component */
+export interface ComponentInputDefinition {
     name: string;
+    defaultValue: unknown;
+    control?: ControlDefinition;
+}
+
+/** Base configuration for customize controls */
+interface BaseControlDefinition {
     label: string;
 }
 
@@ -20,23 +27,19 @@ export interface SliderControlDefinition extends BaseControlDefinition {
     min: number;
     max: number;
     step: number;
-    defaultValue: number;
 }
 
 export interface SelectControlDefinition extends BaseControlDefinition {
     type: 'select';
     options: string[];
-    defaultValue: string;
 }
 
 export interface ColorControlDefinition extends BaseControlDefinition {
     type: 'color';
-    defaultValue: string;
 }
 
 export interface ToggleControlDefinition extends BaseControlDefinition {
     type: 'toggle';
-    defaultValue: boolean;
 }
 
 export type ControlDefinition =

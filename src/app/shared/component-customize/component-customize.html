@@ -1,12 +1,57 @@
 <section class="component-customize-wrapper">
     <div class="component-panel-header">
         <h2 class="component-panel-title">Customize</h2>
-        <button class="btn btn-ghost btn-sm">
+        @if (hasChanges()) {
+        <button class="btn btn-ghost btn-sm" (click)="reset()">
             <hugeicons-icon [icon]="UndoIcon" [size]="16" color="currentColor" [strokeWidth]="1.75" />
             <span>Reset</span>
         </button>
+        }
     </div>
     <div class="component-customize-panel">
-        <p>component-customize works!</p>
+        @for (input of inputs(); track input.name) {
+            @if (input.control; as control) {
+                
+                @if (control.type === 'color') {
+                    <app-custom-color
+                        [id]="input.name"
+                        [label]="control.label"
+                        [value]="getColorValue(input.name)"
+                        (valueChange)="updateValue(input.name, $event)"
+                    />
+                }
+
+                @if (control.type === 'select') {
+                    <app-custom-select
+                        [id]="input.name"
+                        [label]="control.label"
+                        [options]="control.options"
+                        [value]="getSelectValue(input.name)"
+                        (valueChange)="updateValue(input.name, $event)"
+                    />
+                }
+
+                @if (control.type === 'toggle') {
+                    <app-custom-toggle
+                        [id]="input.name"
+                        [label]="control.label"
+                        [value]="getToggleValue(input.name)"
+                        (valueChange)="updateValue(input.name, $event)"
+                    />
+                }
+
+                @if (control.type === 'slider') {
+                    <app-custom-slider
+                        [id]="input.name"
+                        [label]="control.label"
+                        [value]="getSliderValue(input.name)"
+                        [min]="control.min"
+                        [max]="control.max"
+                        [step]="control.step"
+                        (valueChange)="updateValue(input.name, $event)"
+                    />
+                }
+            }
+        }
     </div>
 </section>

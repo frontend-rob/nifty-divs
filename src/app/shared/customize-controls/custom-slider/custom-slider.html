@@ -1,0 +1,9 @@
+<div class="custom-control">
+    <div class="custom-control-header">
+        <label [for]="id()">{{ label() }}</label>
+        <span>{{ value() }}</span>
+    </div>
+
+    <input [id]="id()" type="range" [min]="min()" [max]="max()" [step]="step()" [value]="value()"
+        (input)="onValueChange($event)" />
+</div>

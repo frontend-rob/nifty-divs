@@ -1,0 +1,39 @@
+:host {
+    display: inline-block;
+}
+
+.shiny-text {
+    --text-color: var(--nd-text-muted);
+    --shine-color: var(--nd-text-primary);
+    display: inline-block;
+    color: var(--text-color, var(--nd-text-primary));
+    background-image: linear-gradient(110deg,
+            var(--text-color) 0%,
+            var(--text-color) calc(50% - var(--shine-width) / 2),
+            var(--shine-color) 50%,
+            var(--text-color) calc(50% + var(--shine-width) / 2),
+            var(--text-color) 100%);
+    background-repeat: no-repeat;
+    background-position: 100% center;
+    background-clip: text;
+    background-size: 250% 100%;
+    animation: shine var(--shine-speed) linear infinite;
+    -webkit-text-fill-color: transparent;
+}
+
+.shiny-text.disabled {
+    color: var(--text-color);
+    background-image: none;
+    animation: none;
+    -webkit-text-fill-color: currentcolor;
+}
+
+@keyframes shine {
+    from {
+        background-position: 100% center;
+    }
+
+    to {
+        background-position: 0% center;
+    }
+}

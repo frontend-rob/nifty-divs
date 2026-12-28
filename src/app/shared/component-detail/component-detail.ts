@@ -1,5 +1,5 @@
 
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
@@ -48,4 +48,13 @@ export class ComponentDetail {
     readonly demo = computed(() =>
         DEMO_REGISTRY.find(demo => demo.id === this.routeId())
     );
+
+    /** Signal containing the current input values of the active demo */
+    readonly componentInputs = linkedSignal<Record<string, unknown>>(() => {
+        const inputs = this.demo()?.inputs ?? [];
+
+        return Object.fromEntries(
+            inputs.map(input => [input.name, input.defaultValue])
+        );
+    });
 }

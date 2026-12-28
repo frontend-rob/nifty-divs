@@ -1,1 +1,11 @@
-<p>shiny-text works!</p>
+<span class="shiny-text"
+    [class.disabled]="disabled()"
+    [style.--text-color]="color()"
+    [style.--shine-color]="shineColor()"
+    [style.--shine-speed]="speed() + 's'"
+    [style.--shine-width]="shineWidth() + '%'"
+    [style.--shine-direction]="direction() === 'right' ? '200%' : '-200%'"
+    [style.animation-direction]="direction() === 'right' ? 'normal' : 'reverse'"
+    >
+    {{ text() }}
+</span>

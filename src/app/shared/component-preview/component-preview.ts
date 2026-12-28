@@ -24,6 +24,9 @@ export class ComponentPreview implements OnDestroy {
     /** The component to be previewed */
     readonly component = input.required<Type<unknown>>();
 
+    /** Inputs passed to the dynamically rendered component */
+    readonly componentInputs = input<Record<string, unknown>>({});
+
     /** The current preview mode */
     readonly mode = input<'desktop' | 'tablet' | 'mobile' | null>('desktop');
 

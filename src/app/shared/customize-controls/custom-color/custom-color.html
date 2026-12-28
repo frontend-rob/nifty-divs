@@ -1,0 +1,7 @@
+<div class="custom-control">
+    <label [for]="id()">{{ label() }}</label>
+    <div class="color-picker">
+        <input [id]="id()" type="color" [value]="value() ?? '#ffffff'" (input)="onValueChange($event)" />
+        <span>{{ value() ?? 'Theme Default' }}</span>
+    </div>
+</div>
