@@ -1,18 +1,56 @@
-<section class="favorites">
+<section class="favorites-wrapper">
     <h2 class="docs-title">Favorites</h2>
 
-    @for (demo of favoriteDemos(); track demo.id) {
-    <div class="favorite-item">
-        <h3>{{ demo.title }}</h3>
-        <p>{{ demo.description }}</p>
-
-        <button type="button" class="btn btn-neutral btn-square" (click)="removeFavorite(demo.id)">
-            X
-        </button>
-    </div>
-    } @empty {
-        <div class="empty-state">
-            <p>You haven't added any favorites yet.</p>
+    @if (favoriteDemos().length > 0) {
+    <div class="favorites-panel">
+        @for (demo of favoriteDemos(); track demo.id) {
+        <div class="favorite-item" [routerLink]="demo.route">
+            <div class="favorite-item-img"></div>
+            <div class="favorite-item-content">
+                <h3 class="favorite-item-title">
+                    {{ demo.title }}
+                </h3>
+                <p class="favorite-item-category">
+                    {{ demo.category }}
+                </p>
+            </div>
+            <button type="button" class="btn btn-neutral btn-square btn-delete"
+                (click)="$event.stopPropagation();
+                removeFavorite(demo.id)">
+                <hugeicons-icon [icon]="Delete03Icon" [size]="16" color="currentColor" [strokeWidth]="1.75" />
+            </button>
         </div>
+        }
+    </div>
+    } @else {
+    <div class="empty-state-panel">
+        <div class="empty-state-icon">
+            @if (hasActiveFilter()) {
+            <hugeicons-icon [icon]="Search01Icon" [size]="40" color="currentColor" [strokeWidth]="1.75" />
+            } @else {
+            <hugeicons-icon [icon]="HeartIcon" [size]="40" color="currentColor" [strokeWidth]="1.75" />
+            }
+        </div>
+
+        <div class="empty-state-content">
+            <h2 class="empty-state-headline">
+                {{ emptyState().headline }}
+            </h2>
+            <p class="empty-state-description">
+                {{ emptyState().description }}
+            </p>
+        </div>
+
+        @if (hasActiveFilter()) {
+        <button type="button" class="btn" (click)="clearFilters()">
+            Clear Filters
+        </button>
+        } @else {
+        <a routerLink="/get-started" class="btn">
+            <span>Browse Components</span>
+            <hugeicons-icon [icon]="ArrowRight02Icon" [size]="18" color="currentColor" [strokeWidth]="2" />
+        </a>
+        }
+    </div>
     }
 </section>

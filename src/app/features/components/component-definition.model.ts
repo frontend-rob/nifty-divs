@@ -4,6 +4,7 @@ export interface DemoDefinition {
     id: string;
     title: string;
     description: string;
+    category: string;
     component: Type<unknown>;
     controls: ControlDefinition[];
     code: ComponentCode;

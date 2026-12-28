@@ -1,14 +1,101 @@
+@use '../../../../styles/abstracts/mixins';
+
 :host {
     display: block;
     width: 100%;
 }
 
-.favorites {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+.favorites-wrapper {
+    @include mixins.flex-column;
     justify-content: flex-start;
     width: 100%;
     max-width: var(--nd-breakpoint-lg);
     margin: 0 auto;
+}
+
+.favorites-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--nd-spacing-xl);
+    width: 100%;
+}
+
+.favorite-item {
+    @include mixins.flex-column;
+    position: relative;
+    gap: var(--nd-spacing-sm);
+    width: 100%;
+    padding: var(--nd-spacing-sm);
+    background-color: var(--nd-surface);
+    border-radius: var(--nd-rounded-2xl);
+    box-shadow: var(--nd-shadow-frame);
+
+    &:hover {
+        cursor: pointer;
+        background-color: var(--nd-surface-elevated);
+        transition: background-color var(--nd-transition-base) var(--nd-ease-out);
+
+        .btn-delete {
+            display: inline-flex;
+        }
+    }
+}
+
+.favorite-item-img {
+    width: 100%;
+    height: 10rem;
+    background-color: var(--nd-bg-base);
+    border-radius: var(--nd-rounded-lg);
+    box-shadow: var(--nd-shadow-inset);
+}
+
+.favorite-item-content {
+    @include mixins.flex-column;
+    gap: var(--nd-spacing-xs);
+    padding: 4px 8px 10px;
+}
+
+.btn-delete {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--nd-rounded-sm);
+
+    &:hover {
+        >hugeicons-icon {
+            color: var(--nd-col-error);
+        }
+    }
+}
+
+.empty-state-panel {
+    @include mixins.flex-column-center($gap: var(--nd-spacing-3xl));
+    width: 100%;
+    height: 100%;
+    padding: clamp(48px, 8vw, 108px) 24px;
+    text-align: center;
+    background-color: var(--nd-surface);
+    border-radius: var(--nd-rounded-2xl);
+}
+
+.empty-state-icon {
+    @include mixins.flex-row-center($gap: var(--nd-spacing-sm));
+    width: 4rem;
+    height: 4rem;
+    background-color: var(--nd-bg-base);
+    border-radius: var(--nd-rounded-lg);
+}
+
+.empty-state-content {
+    @include mixins.flex-column-center($gap: var(--nd-spacing-sm));
+}
+
+a.btn:hover {
+    hugeicons-icon {
+        transform: translateX(var(--nd-spacing-xs));
+        transition: transform var(--nd-transition-base) var(--nd-ease-out);
+    }
 }

@@ -91,7 +91,33 @@ article {
 
 .component-panel-title {
     font-size: var(--nd-text-base);
-    font-weight: 400;
+    font-weight: 500;
     color: var(--nd-text-secondary);
     letter-spacing: -1%;
+}
+
+.favorite-item-title {
+    font-size: var(--nd-text-base);
+    font-weight: 500;
+    color: var(--nd-text-primary);
+    letter-spacing: -1%;
+}
+
+.favorite-item-category {
+    font-size: var(--nd-text-xs);
+    font-weight: 400;
+    color: var(--nd-text-muted);
+}
+
+.empty-state-headline {
+    font-size: var(--nd-text-xl);
+    font-weight: 500;
+    color: var(--nd-text-primary);
+    letter-spacing: -2%;
+}
+
+.empty-state-description {
+    font-size: var(--nd-text-base);
+    font-weight: 400;
+    color: var(--nd-text-secondary);
 }

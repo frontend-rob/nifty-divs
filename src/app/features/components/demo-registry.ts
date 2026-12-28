@@ -6,6 +6,7 @@ export const DEMO_REGISTRY: DemoDefinition[] = [
         id: 'text-reveal',
         title: 'Text Reveal',
         description: 'A text reveal animation.',
+        category: 'Text Animations',
         component: TextReveal,
         controls: [],
         code: {

@@ -98,7 +98,7 @@
     --nd-col-on-error: #fff;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
     --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 12%, transparent);
-    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 5%, transparent);
+    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 12%, transparent);
     
     // Text
     --nd-text-primary: #111113;
@@ -108,6 +108,7 @@
 
     // Shadows
     --nd-shadow-control: 0 0 0 1px #18181b14, 0 1px 2px #18181b0e;
+    --nd-shadow-control-error: 0 0 0 1px #ee2e55;
     --nd-shadow-panel: 0 1px 2px #18181b0d, 0 5px 16px -6px #18181b1c;
     --nd-shadow-frame: 0 0 0 1px #18181b13, var(--nd-shadow-panel);
     --nd-shadow-inset: inset 0 0 0 1px #18181b0f;
@@ -143,7 +144,7 @@
     --nd-col-on-error: #0b0b0c;
     --nd-bg-color-primary: color-mix(in srgb, var(--nd-col-primary) 5%, transparent);
     --nd-bg-color-success: color-mix(in srgb, var(--nd-col-success) 8%, transparent);
-    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 10%, transparent);
+    --nd-bg-color-error: color-mix(in srgb, var(--nd-col-error) 8%, transparent);
     
     // Text
     --nd-text-primary: #fafafa;
