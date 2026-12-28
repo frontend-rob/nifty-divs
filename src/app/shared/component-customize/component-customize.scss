@@ -16,7 +16,9 @@
 
 .component-panel-header {
     @include mixins.flex-row-between;
-    padding: var(--nd-spacing-md);
+    width: 100%;
+    height: 3.25rem;
+    padding: var(--nd-spacing-sm) var(--nd-spacing-md) var(--nd-spacing-md);
 }
 
 .component-customize-panel {

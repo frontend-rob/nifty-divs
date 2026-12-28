@@ -37,6 +37,19 @@
     padding: var(--nd-spacing-sm);
 }
 
+.btn-sm {
+    height: 2rem;
+    padding: 0 var(--nd-spacing-md);
+
+    &:has(> :is(hugeicons-icon):first-child + span) {
+        padding-inline-start: var(--nd-spacing-sm);
+    }
+
+    &:has(> span + :is(hugeicons-icon):last-child) {
+        padding-inline-end: var(--nd-spacing-sm);
+    }
+}
+
 .btn-controls {
     @include button-hover($background: var(--nd-surface-hover), $color: var(--nd-text-primary));
     height: 2rem;
@@ -56,7 +69,7 @@
     }
 
     &.liked {
-        > hugeicons-icon {
+        >hugeicons-icon {
             color: var(--nd-col-error);
         }
     }

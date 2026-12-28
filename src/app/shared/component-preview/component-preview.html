@@ -4,6 +4,9 @@
         <div class="preview-resize-handle" (pointerdown)="startResize($event)">
             <hugeicons-icon [icon]="GripVerticalIcon" [size]="18" color="currentColor" [strokeWidth]="2" />
         </div>
+        <button class="btn btn-neutral btn-square btn-refresh">
+            <hugeicons-icon [icon]="Refresh03Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+        </button>
         @if (showWidthIndicator()) {
         <div class="preview-width-indicator">
             {{ previewWidth() }} px

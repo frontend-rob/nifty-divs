@@ -85,8 +85,8 @@ article {
     text-wrap: pretty;
 
     &:last-child {
-            margin-bottom: 0;
-        }
+        margin-bottom: 0;
+    }
 }
 
 .component-panel-title {
@@ -119,5 +119,12 @@ article {
 .empty-state-description {
     font-size: var(--nd-text-base);
     font-weight: 400;
+    color: var(--nd-text-secondary);
+}
+
+.total-inputs-tag {
+    font-family: var(--nd-font-base);
+    font-size: var(--nd-text-sm);
+    font-weight: 450;
     color: var(--nd-text-secondary);
 }

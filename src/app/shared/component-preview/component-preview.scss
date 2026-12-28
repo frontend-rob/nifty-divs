@@ -27,8 +27,6 @@
     }
 }
 
-
-
 .component-preview-panel {
     @include mixins.flex-column-center;
     position: relative;
@@ -41,6 +39,13 @@
     box-shadow: var(--nd-shadow-inset);
     transition: width var(--nd-transition-base) var(--nd-ease-out);
 }
+
+.btn-refresh {
+    position: absolute;
+    top: var(--nd-spacing-sm);
+    right: var(--nd-spacing-sm);
+}
+
 
 .preview-resize-handle {
     position: absolute;

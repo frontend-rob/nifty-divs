@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { GripVerticalIcon } from '@hugeicons/core-free-icons';
+import { GripVerticalIcon, Refresh03Icon } from '@hugeicons/core-free-icons';
 
 @Component({
     imports: [NgComponentOutlet, HugeiconsIconComponent],
@@ -45,8 +45,9 @@ export class ComponentPreview implements OnDestroy {
     /** The wrapper element of the preview panel */
     private readonly previewWrapper = viewChild<ElementRef<HTMLElement>>('previewWrapper');
 
-    /** The icon for the resize handle */
+    /** Icons used in the component */
     readonly GripVerticalIcon = GripVerticalIcon;
+    readonly Refresh03Icon = Refresh03Icon;
 
     /** Internal Resize States */
     private resizeHandle: HTMLElement | null = null;
