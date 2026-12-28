@@ -31,6 +31,13 @@ export const COMPONENT_REGISTRY: ComponentDefinition[] = [
         isComponent: true
     },
     {
+        id: 'shiny-text',
+        title: 'Shiny Text',
+        category: 'text-animations',
+        route: '/text-animations/shiny-text',
+        isComponent: true
+    },
+    {
         id: 'typewriter',
         title: 'Typewriter',
         category: 'text-animations',

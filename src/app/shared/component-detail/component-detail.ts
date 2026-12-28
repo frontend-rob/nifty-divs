@@ -1,5 +1,9 @@
+
 import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { map } from 'rxjs';
+
 import { DEMO_REGISTRY } from '../../features/components/demo-registry';
 import { ComponentToolbar } from '../component-toolbar/component-toolbar';
 import { ComponentPreview } from '../component-preview/component-preview';
@@ -33,9 +37,15 @@ export class ComponentDetail {
     /** Signal to track the current preview width */
     readonly currentPreviewWidth = signal<number | null>(null);
 
+    /** Signal containing the current route ID */
+    private readonly routeId = toSignal(
+        this.route.paramMap.pipe(
+            map(params => params.get('id'))
+        )
+    );
+
     /** Computed signal to get the current demo based on the route parameter */
-    readonly demo = computed(() => {
-        const id = this.route.snapshot.paramMap.get('id');
-        return DEMO_REGISTRY.find(demo => demo.id === id);
-    });
+    readonly demo = computed(() =>
+        DEMO_REGISTRY.find(demo => demo.id === this.routeId())
+    );
 }
