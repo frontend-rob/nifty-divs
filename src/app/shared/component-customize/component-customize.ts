@@ -42,6 +42,16 @@ export class ComponentCustomize {
         );
     });
 
+    /** Inputs sorted by their order property */
+    readonly sortedInputs = computed(() =>
+        [...this.inputs()].sort((a, b) => {
+            if (a.order === undefined) return 1;
+            if (b.order === undefined) return -1;
+
+            return a.order - b.order;
+        })
+    );
+
     /** Returns the current value of a color input */
     getColorValue(name: string): string | undefined {
         const value = this.values()[name];

@@ -9,7 +9,7 @@
         }
     </div>
     <div class="component-customize-panel">
-        @for (input of inputs(); track input.name) {
+        @for (input of sortedInputs(); track input.name) {
             @if (input.control; as control) {            
                 @if (control.type === 'color') {
                     <app-custom-color

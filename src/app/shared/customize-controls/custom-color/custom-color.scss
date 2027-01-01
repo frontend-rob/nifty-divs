@@ -3,11 +3,6 @@
 .custom-control-color {
     position: relative;
     width: 100%;
-    transition: transform var(--nd-transition-fast) var(--nd-ease-out);
-
-    &:active {
-        transform: scale(0.98);
-    }
 }
 
 .color-picker-trigger {

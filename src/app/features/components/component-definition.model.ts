@@ -15,6 +15,7 @@ export interface DemoDefinition {
 export interface ComponentInputDefinition {
     name: string;
     defaultValue: unknown;
+    order?: number;
     control?: ControlDefinition;
 }
 

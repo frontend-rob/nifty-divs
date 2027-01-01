@@ -1,11 +1,11 @@
 <span class="shiny-text"
     [class.disabled]="disabled()"
+    [attr.data-text]="text()"
     [style.--text-color]="color()"
     [style.--shine-color]="shineColor()"
     [style.--shine-speed]="speed() + 's'"
     [style.--shine-width]="shineWidth() + '%'"
-    [style.--shine-direction]="direction() === 'Right' ? '200%' : '-200%'"
-    [style.animation-direction]="direction() === 'Right' ? 'normal' : 'reverse'"
+    [style.--shine-animation-direction]="direction() === 'Right' ? 'normal' : 'reverse'"
     >
     {{ text() }}
 </span>
