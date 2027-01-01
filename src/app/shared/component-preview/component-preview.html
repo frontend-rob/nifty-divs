@@ -1,16 +1,22 @@
 <section class="component-preview-wrapper" #previewWrapper [class.is-resized]="previewWidth() !== null">
     <div class="component-preview-panel" [style.width]="previewWidth() === null ? '100%' : previewWidth() + 'px'">
         <ng-container *ngComponentOutlet="component(); inputs: componentInputs()" />
-        <div class="preview-resize-handle" (pointerdown)="startResize($event)">
+        <div class="preview-resize-handle"
+            (pointerdown)="startResize($event)">
             <hugeicons-icon [icon]="GripVerticalIcon" [size]="18" color="currentColor" [strokeWidth]="2" />
         </div>
-        <button class="btn btn-neutral btn-square btn-refresh">
-            <hugeicons-icon [icon]="Refresh03Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
-        </button>
+        @if (supportsAnimationRefresh()) {
+            <button type="button" class="btn btn-neutral btn-square btn-refresh" 
+                aria-label="Restart animation"
+                title="Restart animation"
+                (click)="refreshAnimation()">
+                <hugeicons-icon [icon]="Refresh03Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            </button>
+        }
         @if (showWidthIndicator()) {
-        <div class="preview-width-indicator">
-            {{ previewWidth() }} px
-        </div>
+            <div class="preview-width-indicator">
+                {{ previewWidth() }} px
+            </div>
         }
     </div>
 </section>

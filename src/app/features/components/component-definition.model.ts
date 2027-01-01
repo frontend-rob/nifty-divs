@@ -6,6 +6,7 @@ export interface DemoDefinition {
     description: string;
     category: string;
     component: Type<unknown>;
+    supportsAnimationRefresh?: boolean;
     inputs: ComponentInputDefinition[];
     code: ComponentCode;
 }

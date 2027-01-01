@@ -61,6 +61,17 @@ export class ComponentPreview implements OnDestroy {
     /** Timer for hiding the preview width indicator */
     private widthIndicatorTimeout?: ReturnType<typeof setTimeout>;
 
+    /** Indicates whether the component supports animation refresh */
+    readonly supportsAnimationRefresh = input(false);
+
+    /** Trigger for refreshing the animation */
+    readonly animationTrigger = signal(0);
+
+    /** Refreshes the animation if supported */
+    refreshAnimation(): void {
+        this.animationTrigger.update(value => value + 1);
+    }
+
     constructor() {
         effect(() => {
             const mode = this.mode();

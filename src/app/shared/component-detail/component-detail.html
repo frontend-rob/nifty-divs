@@ -21,6 +21,7 @@
         [component]="demo.component"
         [componentInputs]="componentInputs()"
         [mode]="previewMode()"
+        [supportsAnimationRefresh]="demo.supportsAnimationRefresh ?? false"
         (previewWidthChange)="currentPreviewWidth.set($event)"
         (previewModeChange)="previewMode.set($event)"
     />

@@ -22,6 +22,7 @@ export const DEMO_REGISTRY: DemoDefinition[] = [
         description: 'A shiny text animation.',
         category: 'Text Animations',
         component: ShinyText,
+        supportsAnimationRefresh: false,
         inputs: [
             {
                 name: 'text',
