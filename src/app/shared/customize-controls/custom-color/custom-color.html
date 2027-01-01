@@ -1,7 +1,26 @@
-<div class="custom-control">
-    <label [for]="id()">{{ label() }}</label>
-    <div class="color-picker">
-        <input [id]="id()" type="color" [value]="value() ?? '#ffffff'" (input)="onValueChange($event)" />
-        <span>{{ value() ?? 'Theme Default' }}</span>
-    </div>
+<div class="custom-control-color" [class.open]="isOpen()">
+    <button type="button" class="color-picker-trigger"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="isOpen()"
+        (click)="togglePopover()">
+        <span class="custom-control-label">
+            {{ label() }}
+        </span>
+
+        <span class="color-picker">
+            <span class="custom-control-value">
+                {{ value() ?? 'Theme Default' }}
+            </span>
+            <span class="color-swatch"
+                [style.background-color]="value() ?? '#ffffff'">
+            </span>
+        </span>
+    </button>
+
+    @if (isOpen()) {
+        <app-color-picker
+            [value]="value()"
+            (valueChange)="valueChange.emit($event)"
+        />
+    }
 </div>

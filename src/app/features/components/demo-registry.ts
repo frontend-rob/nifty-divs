@@ -49,9 +49,10 @@ export const DEMO_REGISTRY: DemoDefinition[] = [
                 control: {
                     type: 'slider',
                     label: 'Animation Speed',
-                    min: 1,
+                    min: 0.5,
                     max: 5,
-                    step: 0.5
+                    step: 0.1,
+                    unit: 's'
                 }
             },
             {
@@ -60,18 +61,19 @@ export const DEMO_REGISTRY: DemoDefinition[] = [
                 control: {
                     type: 'slider',
                     label: 'Shine Width',
-                    min: 10,
-                    max: 80,
-                    step: 5
+                    min: 5,
+                    max: 100,
+                    step: 1,
+                    unit: '%'
                 }
             },
             {
                 name: 'direction',
-                defaultValue: 'right',
+                defaultValue: 'Right',
                 control: {
                     type: 'select',
                     label: 'Direction',
-                    options: ['left', 'right']
+                    options: ['Left', 'Right']
                 }
             },
             {

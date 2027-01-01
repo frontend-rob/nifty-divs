@@ -1,0 +1,80 @@
+@use '../../../../styles/abstracts/mixins';
+
+.custom-control-select {
+    @include mixins.flex-row-between;
+    position: relative;
+    width: 100%;
+    height: 2.75rem;
+    padding: var(--nd-spacing-sm) var(--nd-spacing-md);
+    color: var(--nd-text-primary);
+    text-align: left;
+    cursor: pointer;
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-control-border);
+    border-radius: 0.625rem;
+    transition: transform var(--nd-transition-fast) var(--nd-ease-out);
+
+    &.open .custom-control-select-value hugeicons-icon {
+        transform: rotate(180deg);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.custom-control-select-value {
+    @include mixins.flex-row-start($gap: var(--nd-spacing-sm));
+
+    hugeicons-icon {
+        color: var(--nd-text-muted);
+        transition: transform var(--nd-transition-fast) var(--nd-ease-out);
+    }
+}
+
+.select-dropdown {
+    @include mixins.flex-column($gap: var(--nd-spacing-xs));
+    position: absolute;
+    top: calc(100% + var(--nd-spacing-sm));
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    padding: var(--nd-spacing-xs);
+    background-color: var(--nd-surface-menu-elevated);
+    border: 1px solid var(--nd-border-subtle);
+    border-radius: 0.625rem;
+    animation: dropdown-enter var(--nd-transition-base) var(--nd-ease-out) both;
+}
+
+.select-option {
+    display: block;
+    width: 100%;
+    padding: var(--nd-spacing-md);
+    color: var(--nd-text-secondary);
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    &:hover {
+        background-color: var(--nd-surface-hover);
+    }
+
+    &.selected {
+        font-weight: 500;
+        color: var(--nd-text-primary);
+    }
+}
+
+@keyframes dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

@@ -1,0 +1,48 @@
+@use '../../../../styles/abstracts/mixins';
+
+.custom-control-color {
+    position: relative;
+    width: 100%;
+    transition: transform var(--nd-transition-fast) var(--nd-ease-out);
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.color-picker-trigger {
+    @include mixins.flex-row-between($gap: var(--nd-spacing-md));
+    width: 100%;
+    height: 2.75rem;
+    padding: var(--nd-spacing-sm) var(--nd-spacing-md);
+    color: var(--nd-text-primary);
+    cursor: pointer;
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-control-border);
+    border-radius: 10px;
+}
+
+.color-picker {
+    @include mixins.flex-row-start($gap: var(--nd-spacing-sm));
+}
+
+.color-swatch {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+    overflow: hidden;
+    background-color: var(--nd-surface-hover);
+    border: 1px solid var(--nd-border-subtle);
+    border-radius: 6px;
+
+    input[type='color'] {
+        position: absolute;
+        inset: -6px;
+        width: calc(100% + 12px);
+        height: calc(100% + 12px);
+        padding: 0;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+    }
+}

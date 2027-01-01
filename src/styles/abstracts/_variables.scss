@@ -108,10 +108,14 @@
 
     // Shadows
     --nd-shadow-control: 0 0 0 1px #18181b14, 0 1px 2px #18181b0e;
-    --nd-shadow-control-error: 0 0 0 1px #ee2e55;
     --nd-shadow-panel: 0 1px 2px #18181b0d, 0 5px 16px -6px #18181b1c;
     --nd-shadow-frame: 0 0 0 1px #18181b13, var(--nd-shadow-panel);
     --nd-shadow-inset: inset 0 0 0 1px #18181b0f;
+
+    // Controls
+    --nd-slider-fill: #18181b17;
+    --nd-slider-thumb: #71717a;
+    --nd-control-border: #e7e7e9;
 }
 
 [data-theme="dark"] {
@@ -151,4 +155,9 @@
     --nd-text-secondary: #a0a0ac;
     --nd-text-muted: #63636b;
     --nd-text-inverted: #0b0b0c;
+
+    // Controls
+    --nd-slider-fill: #ffffff0f;
+    --nd-slider-thumb: #ffffffe6;
+    --nd-control-border: #151517;
 }

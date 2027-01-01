@@ -25,6 +25,9 @@ export class CustomSlider {
     /** Slider step size */
     readonly step = input.required<number>();
 
+    /** Unit displayed alongside the current value */
+    readonly unit = input('');
+
     /** Emits the updated slider value */
     readonly valueChange = output<number>();
 

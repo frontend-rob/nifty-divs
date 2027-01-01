@@ -1,9 +1,28 @@
-<div class="custom-control">
-    <label [for]="id()">{{ label() }}</label>
+<div class="custom-control-select" aria-haspopup="listbox" role="button" tabindex="0"
+    [class.open]="isOpen()"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggleDropdown()">
+    <span class="custom-control-label">
+        {{ label() }}
+    </span>
 
-    <select [id]="id()" [value]="value()" (change)="onValueChange($event)">
-        @for (option of options(); track option) {
-        <option [value]="option">{{ option }}</option>
-        }
-    </select>
+    <div class="custom-control-select-value">
+        <span class="custom-control-value">
+            {{ value() }}
+        </span>
+        <hugeicons-icon [icon]="ChevronDownIcon" [size]="16" color="currentColor" [strokeWidth]="1.75" />
+    </div>
+
+    @if (isOpen()) {
+        <div class="select-dropdown" role="listbox">
+            @for (option of options(); track option) {
+                <button type="button" class="select-option" role="option"
+                    [class.selected]="option === value()"
+                    [attr.aria-selected]="option === value()"
+                    (click)="$event.stopPropagation(); selectOption(option)">
+                    {{ option }}
+                </button>
+            }
+        </div>
+    }
 </div>

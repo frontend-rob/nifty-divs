@@ -128,3 +128,17 @@ article {
     font-weight: 450;
     color: var(--nd-text-secondary);
 }
+
+.custom-control-label,
+.custom-control-value {
+    font-size: var(--nd-text-sm);
+    font-weight: 450;
+    color: var(--nd-text-muted);
+    letter-spacing: 0.01em;
+    cursor: pointer;
+}
+
+.custom-control-value {
+    font-variant-numeric: tabular-nums;
+    color: var(--nd-text-primary);
+}

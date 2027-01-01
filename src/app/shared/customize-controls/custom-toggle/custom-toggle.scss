@@ -1,0 +1,66 @@
+@use '../../../../styles/abstracts/mixins';
+
+.custom-control-toggle {
+    @include mixins.flex-row-between($gap: var(--nd-spacing-sm));
+    width: 100%;
+    height: 2.75rem;
+    padding: var(--nd-spacing-sm) var(--nd-spacing-md);
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-control-border);
+    border-radius: 0.625rem;
+    transition: transform var(--nd-transition-fast) var(--nd-ease-out);
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    input {
+        display: grid;
+        flex-shrink: 0;
+        place-content: center;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0;
+        appearance: none;
+        cursor: pointer;
+        background-color: var(--nd-bg-base);
+        border: 1px solid var(--nd-border-subtle);
+        border-radius: 0.375rem;
+
+        &::before {
+            width: 9px;
+            height: 4px;
+            content: '';
+            border: 1px solid var(--nd-bg-base);
+            border-top: 0;
+            border-right: 0;
+            transform: rotate(-45deg) scale(0);
+            transform-origin: center;
+        }
+
+        &:checked {
+            background-color: var(--nd-bg-base-inverted);
+            border-color: var(--nd-bg-base-inverted);
+
+            &::before {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        &:hover:not(:checked) {
+            border-color: var(--nd-bg-base-inverted);
+        }
+
+        &:focus-visible {
+            outline: 1px solid var(--nd-bg-base-inverted);
+            outline-offset: 1px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+}

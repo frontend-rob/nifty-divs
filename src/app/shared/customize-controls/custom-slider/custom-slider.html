@@ -1,9 +1,35 @@
-<div class="custom-control">
-    <div class="custom-control-header">
-        <label [for]="id()">{{ label() }}</label>
-        <span>{{ value() }}</span>
-    </div>
+<div class="custom-control-slider">
+    <div class="slider-track">
+        <div class="slider-fill" 
+            [style.width.%]="(value() - min()) / (max() - min()) * 100">
+        </div>
 
-    <input [id]="id()" type="range" [min]="min()" [max]="max()" [step]="step()" [value]="value()"
-        (input)="onValueChange($event)" />
+        <div class="slider-ticks">
+            @for (tick of [10, 20, 30, 40, 50, 60, 70, 80, 90]; track tick) {
+            <span class="slider-tick" [style.left.%]="tick"></span>
+            }
+        </div>
+
+        <div class="slider-thumb-wrapper" 
+            [style.left.%]="(value() - min()) / (max() - min()) * 100">
+            <div class="slider-thumb"></div>
+        </div>
+
+        <span class="slider-label">
+            {{ label() }}
+        </span>
+
+        <span class="slider-value">
+            {{ value() }} {{ unit() }}
+        </span>
+
+        <input type="range"
+            [min]="min()"
+            [max]="max()"
+            [step]="step()"
+            [value]="value()"
+            [attr.aria-label]="label()"
+            (input)="onValueChange($event)"
+        />
+    </div>
 </div>

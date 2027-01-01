@@ -7,7 +7,6 @@
 
 .component-customize-wrapper {
     @include mixins.flex-column;
-    min-height: 26rem;
     padding: var(--nd-spacing-sm);
     background-color: var(--nd-surface);
     border-radius: var(--nd-rounded-2xl);
@@ -22,12 +21,24 @@
 }
 
 .component-customize-panel {
-    @include mixins.flex-column-center;
-    flex: 1;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--nd-spacing-sm);
     width: 100%;
-    height: 100%;
+    padding: var(--nd-spacing-sm);
     background-color: var(--nd-bg-base);
     border-radius: calc(var(--nd-rounded-2xl) - var(--nd-spacing-sm));
     box-shadow: var(--nd-shadow-inset);
+}
+
+@media (width <= 64rem) {
+    .component-customize-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (width <= 40rem) {
+    .component-customize-panel {
+        grid-template-columns: 1fr;
+    }
 }

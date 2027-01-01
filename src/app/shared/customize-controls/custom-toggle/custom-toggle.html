@@ -1,4 +1,10 @@
-<div class="custom-control">
-    <label [for]="id()">{{ label() }}</label>
-    <input [id]="id()" type="checkbox" [checked]="value()" (change)="onValueChange($event)" />
-</div>
+<label class="custom-control-toggle">
+    <span class="custom-control-label">
+        {{ label() }}
+    </span>
+
+    <input type="checkbox"
+        [checked]="value()"
+        (change)="onValueChange($event)" 
+    />
+</label>

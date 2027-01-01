@@ -24,7 +24,7 @@ export class ShinyText {
     readonly shineWidth = input(40);
 
     /** Direction of the shine animation */
-    readonly direction = input<'left' | 'right'>('right');
+    readonly direction = input<'Left' | 'Right'>('Right');
 
     /** Whether the shine animation is disabled */
     readonly disabled = input(false);

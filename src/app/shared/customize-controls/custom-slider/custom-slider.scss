@@ -1,0 +1,105 @@
+.custom-control-slider {
+    width: 100%;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid var(--nd-control-border);
+    border-radius: 0.625rem;
+}
+
+.slider-track {
+    position: relative;
+    height: calc(2.75rem - 2px);
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: pointer;
+    background: var(--nd-surface);
+
+    &:hover {
+        .slider-thumb {
+            opacity: 0.9;
+            transform: scaleX(1) scaleY(1);
+        }
+    }
+}
+
+.slider-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background: var(--nd-slider-fill);
+    border-radius: 9px;
+}
+
+.slider-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.slider-tick {
+    position: absolute;
+    top: 50%;
+    width: 1.5px;
+    height: 8px;
+    background: var(--nd-border-primary);
+    border-radius: var(--nd-rounded-full);
+    transform: translate(-50%, -50%);
+}
+
+.slider-thumb-wrapper {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    margin-left: -8px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.slider-thumb {
+    width: 5px;
+    height: 24px;
+    background: var(--nd-slider-thumb);
+    border-radius: 999px;
+    opacity: 0.5;
+    transform: scaleX(0.75) scaleY(0.75);
+    transition:
+        opacity var(--nd-transition-fast) var(--nd-ease-out),
+        transform var(--nd-transition-fast) var(--nd-ease-out);
+}
+
+.slider-label,
+.slider-value {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    font-size: 0.875rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.slider-label {
+    padding-left: var(--nd-spacing-md);
+    font-size: var(--nd-text-sm);
+    font-weight: 450;
+    color: var(--nd-text-muted);
+    letter-spacing: 0.01em;
+}
+
+.slider-value {
+    right: var(--nd-spacing-md);
+    font-variant-numeric: tabular-nums;
+    color: var(--nd-text-primary);
+}
+
+.slider-track input[type='range'] {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+}

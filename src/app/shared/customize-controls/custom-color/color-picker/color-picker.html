@@ -1,0 +1,72 @@
+<div class="color-picker-popover" role="dialog" aria-label="Color picker">
+    <div class="color-picker-area"
+        [style.--picker-hue]="hueColor()"
+        (pointerdown)="onColorAreaPointerDown($event)"
+        (pointermove)="onColorAreaPointerMove($event)">
+        <span class="color-picker-thumb"
+            [style.left.%]="saturation()" [style.top.%]="100 - brightness()">
+        </span>
+    </div>
+    <div class="color-picker-hue"
+        (pointerdown)="onHuePointerDown($event)"
+        (pointermove)="onHuePointerMove($event)">
+        <span class="color-picker-hue-thumb"
+            [style.left.%]="hue() / 360 * 100">
+        </span>
+    </div>
+    <div class="color-picker-fields">
+        <button type="button" class="btn btn-neutral btn-sm"
+            [attr.aria-label]="'Color format: ' + colorFormat() + '. Change format'"
+            (click)="toggleColorFormat()">
+            {{ colorFormat() === 'HEX' ? 'Hex' : colorFormat() }}
+        </button>
+        @if (colorFormat() === 'HEX') {
+            @for (channel of hexChannels; track channel) {
+                <label class="color-picker-channel">
+                    <input class="color-picker-input" type="text"
+                        [id]="'color-picker-hex-' + channel"
+                        [name]="'color-picker-hex-' + channel"
+                        [value]="hexValue()"
+                        (change)="onHexValueChange($event)"
+                        [attr.aria-label]="channel.toUpperCase()" />
+                    <span class="color-picker-channel-label">{{ channel }}</span>
+                </label>
+            }
+        }
+        @if (colorFormat() === 'RGB') {
+            @for (channel of rgbChannels; track channel) {
+                <label class="color-picker-channel">
+                    <input class="color-picker-input" type="number" min="0" max="255"
+                        [id]="'color-picker-rgb-' + channel"
+                        [name]="'color-picker-rgb-' + channel"
+                        [value]="rgb()[channel]"
+                        (change)="onRgbValueChange(channel, $event)"
+                        [attr.aria-label]="channel.toUpperCase()" />
+                    <span class="color-picker-channel-label">{{ channel.toUpperCase() }}</span>
+                </label>
+            }
+        }
+        @if (colorFormat() === 'HSL') {
+            @for (channel of hslChannels; track channel) {
+                <label class="color-picker-channel">
+                    <input class="color-picker-input" type="number"
+                        [id]="'color-picker-hsl-' + channel"
+                        [name]="'color-picker-hsl-' + channel"
+                        [min]="channel === 'h' ? 0 : 0"
+                        [max]="channel === 'h' ? 360 : 100"
+                        [value]="hsl()[channel]"
+                        (change)="onHslValueChange(channel, $event)"
+                        [attr.aria-label]="channel.toUpperCase()" />
+                    <span class="color-picker-channel-label">{{ channel.toUpperCase() }}</span>
+                </label>
+            }
+        }
+        <button type="button" class="btn btn-neutral btn-square btn-sm" (click)="copyColor()">
+            @if (isCopied()) {
+            <hugeicons-icon [icon]="CheckIcon" [size]="16" color="currentColor" [strokeWidth]="1.75" />
+            } @else {
+            <hugeicons-icon [icon]="Copy01Icon" [size]="16" color="currentColor" [strokeWidth]="1.75" />
+            }
+        </button>
+    </div>
+</div>

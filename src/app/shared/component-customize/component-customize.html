@@ -10,8 +10,7 @@
     </div>
     <div class="component-customize-panel">
         @for (input of inputs(); track input.name) {
-            @if (input.control; as control) {
-                
+            @if (input.control; as control) {            
                 @if (control.type === 'color') {
                     <app-custom-color
                         [id]="input.name"
@@ -20,7 +19,6 @@
                         (valueChange)="updateValue(input.name, $event)"
                     />
                 }
-
                 @if (control.type === 'select') {
                     <app-custom-select
                         [id]="input.name"
@@ -30,7 +28,6 @@
                         (valueChange)="updateValue(input.name, $event)"
                     />
                 }
-
                 @if (control.type === 'toggle') {
                     <app-custom-toggle
                         [id]="input.name"
@@ -39,7 +36,6 @@
                         (valueChange)="updateValue(input.name, $event)"
                     />
                 }
-
                 @if (control.type === 'slider') {
                     <app-custom-slider
                         [id]="input.name"
@@ -48,6 +44,7 @@
                         [min]="control.min"
                         [max]="control.max"
                         [step]="control.step"
+                        [unit]="control.unit ?? ''"
                         (valueChange)="updateValue(input.name, $event)"
                     />
                 }

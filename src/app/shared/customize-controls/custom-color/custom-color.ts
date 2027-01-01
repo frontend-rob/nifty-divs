@@ -1,30 +1,45 @@
-import { Component, input, output } from '@angular/core';
+
+import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
+import { ColorPicker } from './color-picker/color-picker';
 
 @Component({
+    imports: [ColorPicker],
     selector: 'app-custom-color',
     templateUrl: './custom-color.html',
     styleUrl: './custom-color.scss',
+    host: {
+        '(document:click)': 'onDocumentClick($event)',
+        '(document:keydown.escape)': 'onEscapeKey()'
+    }
 })
 export class CustomColor {
 
-    /** Unique identifier for the color picker */
+    // Dependencies
+    private readonly elementRef = inject(ElementRef<HTMLElement>);
+
+    // Inputs & Outputs
     readonly id = input.required<string>();
-
-    /** Label displayed above the color picker */
     readonly label = input.required<string>();
-
-    /** Current color value */
     readonly value = input<string | undefined>();
-
-    /** Emits the selected color */
     readonly valueChange = output<string>();
 
-    /** Handles color value changes */
-    onValueChange(event: Event): void {
-        const target = event.target;
+    // State
+    readonly isOpen = signal(false);
 
-        if (target instanceof HTMLInputElement) {
-            this.valueChange.emit(target.value);
+    /** Toggle the popover open or closed. */
+    togglePopover(): void {
+        this.isOpen.update(open => !open);
+    }
+
+    /** Close the popover if a click occurs outside of it. */
+    onDocumentClick(event: MouseEvent): void {
+        if (!this.elementRef.nativeElement.contains(event.target as Node)) {
+            this.isOpen.set(false);
         }
+    }
+
+    /** Close the popover when the Escape key is pressed. */
+    onEscapeKey(): void {
+        this.isOpen.set(false);
     }
 }
