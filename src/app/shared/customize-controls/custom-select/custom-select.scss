@@ -25,6 +25,7 @@
 
 .custom-control-select-value {
     @include mixins.flex-row-start($gap: var(--nd-spacing-sm));
+    text-transform: capitalize;
 
     hugeicons-icon {
         color: var(--nd-text-muted);
@@ -52,6 +53,7 @@
     padding: var(--nd-spacing-md);
     color: var(--nd-text-secondary);
     text-align: left;
+    text-transform: capitalize;
     cursor: pointer;
     background: transparent;
     border: none;

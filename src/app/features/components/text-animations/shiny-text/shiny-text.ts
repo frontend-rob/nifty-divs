@@ -9,7 +9,7 @@ import { Component, input } from '@angular/core';
 export class ShinyText {
 
     /** Text displayed by the component */
-    readonly text = input('Shiny Text Effect');
+    readonly text = input<string | undefined>(undefined);
 
     /** Base text color */
     readonly color = input<string | undefined>(undefined);
@@ -24,7 +24,7 @@ export class ShinyText {
     readonly shineWidth = input(40);
 
     /** Direction of the shine animation */
-    readonly direction = input<'Left' | 'Right'>('Right');
+    readonly direction = input<'left' | 'right'>('right');
 
     /** Whether the shine animation is disabled */
     readonly disabled = input(false);

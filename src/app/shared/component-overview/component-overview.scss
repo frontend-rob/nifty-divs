@@ -29,5 +29,55 @@
     height: 100%;
     background-color: var(--nd-bg-base);
     border-radius: calc(var(--nd-rounded-2xl) - var(--nd-spacing-sm));
-    box-shadow: var(--nd-shadow-inset);
+}
+
+.component-overview-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+
+    th {
+        padding: var(--nd-spacing-lg);
+        font-size: var(--nd-text-xs);
+        font-weight: 600;
+        color: var(--nd-text-muted);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: var(--nd-spacing-lg);
+        font-size: var(--nd-text-xs);
+        line-height: 1.5;
+        vertical-align: middle;
+        color: var(--nd-text-muted);
+        border-top: 1px solid var(--nd-slider-fill);
+    }
+
+    .input-name {
+        font-family: var(--nd-font-mono);
+        font-weight: 500;
+        color: var(--nd-text-secondary);
+        white-space: nowrap;
+    }
+
+    .input-type {
+        font-family: var(--nd-font-mono);
+        white-space: nowrap;
+    }
+
+    .input-default {
+        padding: 0.25rem 0.5rem;
+        font-family: var(--nd-font-mono);
+        color: var(--nd-text-secondary);
+        white-space: nowrap;
+        background-color: var(--nd-surface);
+        border: 1px solid var(--nd-border-subtle);
+        border-radius: var(--nd-rounded-sm);
+    }
+
+    .input-description {
+        font-size: var(--nd-text-sm);
+        color: var(--nd-text-secondary);
+    }
 }

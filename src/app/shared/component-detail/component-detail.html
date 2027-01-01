@@ -30,7 +30,9 @@
         [values]="componentInputs()"
         (valuesChange)="componentInputs.set($event)"
     />
-    <app-component-overview />
+    <app-component-overview 
+        [inputs]="demo.inputs"
+    />
     } @else {
     <app-component-code />
     }

@@ -11,11 +11,13 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
     inputs: [
         {
             name: 'text',
-            defaultValue: 'Shiny Text Effect'
+            defaultValue: 'Shiny Text Effect',
+            description: 'The text to display with the shine effect.'
         },
         {
             name: 'color',
             defaultValue: '#3f3f46',
+            description: 'Base color of the text.',
             order: 0,
             control: {
                 type: 'color',
@@ -25,6 +27,7 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
         {
             name: 'shineColor',
             defaultValue: '#d4d4d8',
+            description: 'Color of the shine effect.',
             order: 1,
             control: {
                 type: 'color',
@@ -34,6 +37,7 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
         {
             name: 'speed',
             defaultValue: 2,
+            description: 'Speed of the shine animation in seconds.',
             order: 2,
             control: {
                 type: 'slider',
@@ -47,6 +51,7 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
         {
             name: 'shineWidth',
             defaultValue: 40,
+            description: 'Width of the shine effect as a percentage.',
             order: 3,
             control: {
                 type: 'slider',
@@ -59,17 +64,19 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
         },
         {
             name: 'direction',
-            defaultValue: 'Right',
+            defaultValue: 'right',
+            description: 'Direction of the shine animation.',
             order: 4,
             control: {
                 type: 'select',
                 label: 'Direction',
-                options: ['Left', 'Right']
+                options: ['left', 'right']
             }
         },
         {
             name: 'disabled',
             defaultValue: false,
+            description: 'Whether the shine animation is disabled.',
             order: 5,
             control: {
                 type: 'toggle',

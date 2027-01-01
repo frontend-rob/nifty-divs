@@ -4,5 +4,5 @@
     @include mixins.flex-column($gap: var(--nd-spacing-5xl));
     width: 100%;
     max-width: var(--nd-breakpoint-lg);
-    margin: 0 auto;
+    margin: 0 auto var(--nd-spacing-4xl);
 }
