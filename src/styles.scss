@@ -9,6 +9,7 @@
 
 // 3. Components
 @use "./styles/components/buttons";
+@use "./styles/components/shiki";
 
 
 html:has(app-main-menu .main-menu) {

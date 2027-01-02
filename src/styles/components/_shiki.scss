@@ -1,0 +1,23 @@
+.shiki {
+    width: 100%;
+    padding: 1rem;
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-sm);
+    counter-reset: line;
+    border-radius: calc(var(--nd-rounded-2xl) - var(--nd-spacing-sm));
+}
+
+.shiki .code-line {
+    line-height: 1.5rem;
+    counter-increment: line;
+}
+
+.shiki .code-line::before {
+    display: inline-block;
+    width: 1.4rem;
+    margin-right: 1rem;
+    color: var(--nd-text-muted);
+    text-align: right;
+    user-select: none;
+    content: counter(line);
+}

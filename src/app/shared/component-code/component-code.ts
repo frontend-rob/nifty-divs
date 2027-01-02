@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { ComponentCode as ComponentCodeModel } from '../../features/components/component-definition.model';
 import { CodeUsage } from './code-usage/code-usage';
 import { CodeTS } from './code-ts/code-ts';
 import { CodeSCSS } from './code-scss/code-scss';
@@ -13,4 +14,6 @@ import { CodeSCSS } from './code-scss/code-scss';
     styleUrl: './component-code.scss',
     templateUrl: './component-code.html',
 })
-export class ComponentCode { }
+export class ComponentCode {
+    readonly code = input.required<ComponentCodeModel>();
+}

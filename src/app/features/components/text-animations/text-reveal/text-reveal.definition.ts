@@ -10,7 +10,7 @@ export const TEXT_REVEAL_DEMO: DemoDefinition = {
     inputs: [],
     code: {
         typescript: '',
-        html: '',
+        usage: '',
         scss: ''
     }
 };

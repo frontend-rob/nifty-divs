@@ -1,9 +1,19 @@
-
 import { Component, input } from '@angular/core';
 
 @Component({
     selector: 'app-shiny-text',
-    templateUrl: './shiny-text.html',
+    template: `
+        <span class="shiny-text"
+            [class.disabled]="disabled()"
+            [attr.data-text]="text()"
+            [style.--text-color]="color()"
+            [style.--shine-color]="shineColor()"
+            [style.--shine-speed]="speed() + 's'"
+            [style.--shine-width]="shineWidth() + '%'"
+            [style.--shine-animation-direction]="direction() === 'right' ? 'normal' : 'reverse'" >
+            {{ text() }}
+        </span>
+    `,
     styleUrl: './shiny-text.scss',
 })
 export class ShinyText {

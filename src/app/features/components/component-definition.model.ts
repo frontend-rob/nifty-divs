@@ -59,7 +59,7 @@ export type ControlDefinition =
 
 /** Describes the code files associated with an Angular component */
 export interface ComponentCode {
+    usage: string;
     typescript: string;
-    html: string;
     scss: string;
 }

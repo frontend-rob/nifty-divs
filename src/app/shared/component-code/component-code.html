@@ -1,5 +1,5 @@
 <div class="code-section-wrapper">
-    <app-code-usage />
-    <app-code-ts />
-    <app-code-scss />
+    <app-code-usage [code]="code().usage" />
+    <app-code-ts [code]="code().typescript" />
+    <app-code-scss [code]="code().scss" />
 </div>

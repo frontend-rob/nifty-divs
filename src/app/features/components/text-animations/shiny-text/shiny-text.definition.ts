@@ -86,7 +86,7 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
     ],
     code: {
         typescript: '',
-        html: '',
+        usage: '',
         scss: ''
     }
 };

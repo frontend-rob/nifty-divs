@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
+import { ThemeService } from '../../../services/theme.service';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { CheckIcon, Copy01Icon } from '@hugeicons/core-free-icons';
+import { CodeHighlighterService } from '../../../services/code-highlighter.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
     imports: [HugeiconsIconComponent],
@@ -8,20 +11,50 @@ import { CheckIcon, Copy01Icon } from '@hugeicons/core-free-icons';
     styleUrl: './code-usage.scss',
     templateUrl: './code-usage.html',
 })
-export class CodeUsage { 
+export class CodeUsage {
+    
+    /** Injected CodeHighlighterService instance. */
+    private readonly codeHighlighter = inject(CodeHighlighterService);
+    
+    /** Injected DomSanitizer instance. */
+    private readonly sanitizer = inject(DomSanitizer);
 
-    // Icons used in the template
+    /** Injected ThemeService instance. */
+    private readonly themeService = inject(ThemeService);
+
+    /** Input for the code string to be highlighted. */
+    readonly code = input.required<string>();
+    
+    /** Signal holding the highlighted code as SafeHtml. */
+    readonly highlightedCode = signal<SafeHtml>('');
+
+    /** Icons used in the template. */
     readonly CheckIcon = CheckIcon;
     readonly Copy01Icon = Copy01Icon;
 
-    // Method to handle copy code action
+    constructor() {
+        effect(() => {
+            this.themeService.theme();
+            void this.highlightCode(this.code());
+        });
+    }
+
+    /** Highlights the given code string and updates the highlightedCode signal. */
+    private async highlightCode(code: string): Promise<void> {
+        const highlighted = await this.codeHighlighter.highlight(code, 'html');
+
+        this.highlightedCode.set(
+            this.sanitizer.bypassSecurityTrustHtml(highlighted)
+        );
+    }
+
+    /** Method to handle copy code action. */
     copyCode() {
         // Implement the logic to copy code to clipboard
     }
 
-    // Method to check if the code has been copied
+    /** Method to check if the code has been copied. */
     isCopied() {
-        // Implement the logic to check if the code has been copied
         return false;
     }
 }
