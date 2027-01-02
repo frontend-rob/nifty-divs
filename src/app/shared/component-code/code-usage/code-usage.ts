@@ -1,9 +1,10 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { ThemeService } from '../../../services/theme.service';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { CheckIcon, Copy01Icon } from '@hugeicons/core-free-icons';
 import { CodeHighlighterService } from '../../../services/code-highlighter.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import type { ComponentInputDefinition } from '../../../features/components/component-definition.model';
 
 @Component({
     imports: [HugeiconsIconComponent],
@@ -31,6 +32,12 @@ export class CodeUsage {
     /** Signal indicating if the code has been copied. */
     readonly isCopied = signal(false);
 
+    /** Input definitions of the current component. */
+    readonly inputs = input<ComponentInputDefinition[]>([]);
+
+    /** Current values of the component inputs. */
+    readonly values = input<Record<string, unknown>>({});
+
     /** Icons used in the template. */
     readonly CheckIcon = CheckIcon;
     readonly Copy01Icon = Copy01Icon;
@@ -38,7 +45,7 @@ export class CodeUsage {
     constructor() {
         effect(() => {
             this.themeService.theme();
-            void this.highlightCode(this.code());
+            void this.highlightCode(this.usageCode());
         });
     }
 
@@ -53,7 +60,7 @@ export class CodeUsage {
 
     /** Copies the original HTML code to the clipboard. */
     async copyCode(): Promise<void> {
-        await navigator.clipboard.writeText(this.code());
+        await navigator.clipboard.writeText(this.usageCode());
 
         this.isCopied.set(true);
 
@@ -61,5 +68,32 @@ export class CodeUsage {
             this.isCopied.set(false);
         }, 2000);
     }
+
+    /** Dynamically generated usage code based on current input values. */
+    readonly usageCode = computed(() => {
+        let code = this.code();
+
+        for (const input of this.inputs()) {
+            const value = this.values()[input.name];
+
+            if (value === undefined) continue;
+
+            const formattedValue = typeof value === 'string'
+                ? `'${value}'`
+                : String(value);
+
+            const pattern = new RegExp(
+                `\\[${input.name}\\]="[^"]*"`,
+                'g'
+            );
+
+            code = code.replace(
+                pattern,
+                `[${input.name}]=${JSON.stringify(formattedValue)}`
+            );
+        }
+
+        return code;
+    });
 
 }

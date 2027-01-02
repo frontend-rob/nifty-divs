@@ -1,5 +1,9 @@
 <div class="code-section-wrapper">
-    <app-code-usage [code]="code().usage" />
+    <app-code-usage
+        [code]="code().usage"
+        [inputs]="inputs()"
+        [values]="values()"
+    />
     <app-code-ts [code]="code().typescript" />
     <app-code-scss [code]="code().scss" />
 </div>
