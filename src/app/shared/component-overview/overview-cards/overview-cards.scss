@@ -1,0 +1,73 @@
+@use '../../../../styles/abstracts/mixins';
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.overview-cards {
+    @include mixins.flex-column;
+    width: 100%;
+}
+
+.overview-card {
+    @include mixins.flex-column($gap: var(--nd-spacing-md));
+    width: 100%;
+    padding: var(--nd-spacing-lg);
+    border-bottom: 1px solid var(--nd-border-subtle);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.overview-card-header {
+    @include mixins.flex-row-between($gap: var(--nd-spacing-md));
+    width: 100%;
+}
+
+.input-name {
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-xs);
+    font-weight: 500;
+    color: var(--nd-text-primary);
+}
+
+.input-type {
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-xs);
+    color: var(--nd-text-muted);
+    text-align: right;
+}
+
+.overview-card-content {
+    @include mixins.flex-column;
+    gap: var(--nd-spacing-sm);
+}
+
+.input-default-wrapper {
+    @include mixins.flex-row-between;
+    gap: var(--nd-spacing-md);
+}
+
+.input-label {
+    font-size: var(--nd-text-xs);
+    color: var(--nd-text-muted);
+}
+
+.input-default {
+    padding: 0.25rem 0.5rem;
+    font-family: var(--nd-font-mono);
+    font-size: var(--nd-text-xs);
+    color: var(--nd-text-secondary);
+    white-space: nowrap;
+    background-color: var(--nd-surface);
+    border: 1px solid var(--nd-border-subtle);
+    border-radius: var(--nd-rounded-sm);
+}
+
+.input-description {
+    font-size: var(--nd-text-sm);
+    line-height: 1.5;
+    color: var(--nd-text-secondary);
+}

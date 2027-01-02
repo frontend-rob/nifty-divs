@@ -4,39 +4,13 @@
         <span class="total-inputs-tag">{{ totalInputs() }} Inputs</span>
     </div>
     <div class="component-overview-panel">
-        <table class="component-overview-table">
-            <thead>
-                <tr>
-                    <th>Input</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                @for (input of inputs(); track input.name) {
-                <tr>
-                    <td>
-                        <code class="input-name">
-                            {{ input.name }}
-                        </code>
-                    </td>
-                    <td>
-                        <code class="input-type">
-                            {{ getInputType(input) }}
-                        </code>
-                    </td>
-                    <td>
-                        <code class="input-default">
-                            {{ input.name === 'text' ? '-' : input.defaultValue }}
-                        </code>
-                    </td>
-                    <td class="input-description">
-                        {{ input.description }}
-                    </td>
-                </tr>
-                }
-            </tbody>
-        </table>
+        <app-overview-table
+            [inputs]="inputs()"
+            [getInputType]="getInputType.bind(this)"
+        />
+        <app-overview-cards
+            [inputs]="inputs()"
+            [getInputType]="getInputType.bind(this)"
+        />
     </div>
 </section>

@@ -1,0 +1,23 @@
+<div class="overview-cards">
+    @for (input of inputs(); track input.name) {
+    <div class="overview-card">
+        <div class="overview-card-header">
+            <code class="input-name">{{ input.name }}</code>
+            <span class="input-type">{{ getInputType()(input) }}</span>
+        </div>
+
+        <div class="overview-card-content">
+            <p class="input-description">
+                {{ input.description || '—' }}
+            </p>
+            <div class="input-default-wrapper">
+                <span class="input-label">Default</span>
+                <code class="input-default">
+                    {{ input.name === 'text' ? '-' : input.defaultValue }}
+                </code>
+            </div>
+
+        </div>
+    </div>
+    }
+</div>
