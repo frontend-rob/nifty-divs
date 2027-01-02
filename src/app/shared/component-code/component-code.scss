@@ -1,0 +1,10 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.code-section-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nd-spacing-5xl);
+}

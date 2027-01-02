@@ -1,0 +1,13 @@
+<section class="code-section-panel">
+    <div class="code-section-header">
+        <h2 class="component-panel-title">SCSS</h2>
+        <button type="button" class="btn btn-square btn-elevated" (click)="copyCode()">
+            @if (isCopied()) {
+            <hugeicons-icon [icon]="CheckIcon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            } @else {
+            <hugeicons-icon [icon]="Copy01Icon" [size]="18" color="currentColor" [strokeWidth]="1.75" />
+            }
+        </button>
+    </div>
+    <div class="code-section-body">Source code goes here</div>
+</section>

@@ -31,6 +31,13 @@
     border: 1px solid var(--nd-col-neutral-1);
 }
 
+.btn-elevated {
+    @include button-hover($background: var(--nd-surface-hover), $color: var(--nd-text-primary));
+    color: var(--nd-text-secondary);
+    background-color: var(--nd-bg-base);
+    box-shadow: var(--nd-shadow-control);
+}
+
 .btn-square {
     width: 2.5rem;
     height: 2.5rem;
@@ -73,4 +80,9 @@
             color: var(--nd-col-error);
         }
     }
+}
+
+.btn-controls-square {
+    width: 2rem;
+    height: 2rem;
 }
