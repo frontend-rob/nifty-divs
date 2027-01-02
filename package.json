@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "fix:styles": "stylelint '**/*.{scss,css}' --fix"
+    "fix:styles": "stylelint '**/*.{scss,css}' --fix",
+    "generate:code": "node src/utils/generate-code.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

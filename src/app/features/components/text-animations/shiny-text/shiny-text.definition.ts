@@ -1,5 +1,6 @@
 import { DemoDefinition } from '../../component-definition.model';
 import { ShinyText } from './shiny-text';
+import code from './shiny-text.code.generated';
 
 export const SHINY_TEXT_DEMO: DemoDefinition = {
     id: 'shiny-text',
@@ -84,9 +85,5 @@ export const SHINY_TEXT_DEMO: DemoDefinition = {
             }
         }
     ],
-    code: {
-        typescript: '',
-        usage: '',
-        scss: ''
-    }
+    code
 };

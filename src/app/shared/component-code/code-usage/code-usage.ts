@@ -28,6 +28,9 @@ export class CodeUsage {
     /** Signal holding the highlighted code as SafeHtml. */
     readonly highlightedCode = signal<SafeHtml>('');
 
+    /** Signal indicating if the code has been copied. */
+    readonly isCopied = signal(false);
+
     /** Icons used in the template. */
     readonly CheckIcon = CheckIcon;
     readonly Copy01Icon = Copy01Icon;
@@ -48,13 +51,15 @@ export class CodeUsage {
         );
     }
 
-    /** Method to handle copy code action. */
-    copyCode() {
-        // Implement the logic to copy code to clipboard
+    /** Copies the original HTML code to the clipboard. */
+    async copyCode(): Promise<void> {
+        await navigator.clipboard.writeText(this.code());
+
+        this.isCopied.set(true);
+
+        setTimeout(() => {
+            this.isCopied.set(false);
+        }, 2000);
     }
 
-    /** Method to check if the code has been copied. */
-    isCopied() {
-        return false;
-    }
 }

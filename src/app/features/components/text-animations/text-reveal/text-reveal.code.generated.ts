@@ -1,0 +1,1 @@
+export default {"typescript":"import { Component } from '@angular/core';\n\n@Component({\n    imports: [],\n    selector: 'app-text-reveal',\n    styleUrl: './text-reveal.scss',\n    templateUrl: './text-reveal.html',\n})\nexport class TextReveal {}\n","usage":"<p>text-reveal works!</p>\n","scss":""};
